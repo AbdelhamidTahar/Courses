@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Review Double LinkedList/Review Double LinkedList.vcxproj" />
+  <Project Path="Review Double LinkedList/Review Double LinkedList.vcxproj" Id="59eea341-6ae6-4a9f-aeca-c40ffd020060" />
 </Solution>
