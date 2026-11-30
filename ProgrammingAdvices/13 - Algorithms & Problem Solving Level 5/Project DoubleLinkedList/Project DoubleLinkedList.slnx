@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Project DoubleLinkedList/Project DoubleLinkedList.vcxproj" Id="206fa2cc-60f8-4c7d-915a-967bbf1b58d7" />
+</Solution>
