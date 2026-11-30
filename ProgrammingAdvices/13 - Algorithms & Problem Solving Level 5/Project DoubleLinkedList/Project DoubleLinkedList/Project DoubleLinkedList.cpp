@@ -3,33 +3,36 @@
 using namespace std;
 
 
+
 int main()
 {
+
+
 	clsDblLinkedList <int>MyFirstDoubleLinkedList;
-	MyFirstDoubleLinkedList.InsertInsertAtBeginning(16);
-	MyFirstDoubleLinkedList.InsertInsertAtBeginning(26);
-	MyFirstDoubleLinkedList.InsertInsertAtBeginning(36);
-	MyFirstDoubleLinkedList.InsertInsertAtBeginning(46);
-	MyFirstDoubleLinkedList.InsertInsertAtBeginning(56);
-	MyFirstDoubleLinkedList.InsertInsertAtBeginning(66);
-	MyFirstDoubleLinkedList.InsertInsertAtBeginning(76);
+	MyFirstDoubleLinkedList.InsertAtBeginning(16);
+	MyFirstDoubleLinkedList.InsertAtBeginning(26);
+	MyFirstDoubleLinkedList.InsertAtBeginning(36);
+	MyFirstDoubleLinkedList.InsertAtBeginning(46);
+	MyFirstDoubleLinkedList.InsertAtBeginning(56);
+	MyFirstDoubleLinkedList.InsertAtBeginning(66);
+	MyFirstDoubleLinkedList.InsertAtBeginning(76);
 	cout << "____________________________________________________\n";
-	MyFirstDoubleLinkedList.Print();
+	MyFirstDoubleLinkedList.PrintList();
 	cout << "____________________________________________________\n";
 
-
+	
 	
 	
 	clsDblLinkedList <string>MySecondDoubleLinkedList;
-	MySecondDoubleLinkedList.InsertInsertAtBeginning("hh1");
-	MySecondDoubleLinkedList.InsertInsertAtBeginning("hh2");
-	MySecondDoubleLinkedList.InsertInsertAtBeginning("hh3");
-	MySecondDoubleLinkedList.InsertInsertAtBeginning("hh4");
-	MySecondDoubleLinkedList.InsertInsertAtBeginning("hh5");
-	MySecondDoubleLinkedList.InsertInsertAtBeginning("hh6");
-	MySecondDoubleLinkedList.InsertInsertAtBeginning("hh7");
+	MySecondDoubleLinkedList.InsertAtBeginning("hh1");
+	MySecondDoubleLinkedList.InsertAtBeginning("hh2");
+	MySecondDoubleLinkedList.InsertAtBeginning("hh3");
+	MySecondDoubleLinkedList.InsertAtBeginning("hh4");
+	MySecondDoubleLinkedList.InsertAtBeginning("hh5");
+	MySecondDoubleLinkedList.InsertAtBeginning("hh6");
+	MySecondDoubleLinkedList.InsertAtBeginning("hh7");
 	cout << "____________________________________________________\n";
-	MySecondDoubleLinkedList.Print();
+	MySecondDoubleLinkedList.PrintList();
 	cout << "____________________________________________________\n";
 
 

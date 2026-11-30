@@ -20,9 +20,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="clsNode.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="clsDblLinkedList.h">
       <Filter>Header Files</Filter>
     </ClInclude>

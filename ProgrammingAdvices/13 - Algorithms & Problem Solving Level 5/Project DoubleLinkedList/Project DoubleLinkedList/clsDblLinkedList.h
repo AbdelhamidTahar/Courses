@@ -1,137 +1,205 @@
 #pragma once
-
 #include <iostream>
-#include "clsNode.h"
 using namespace std;
 
-template<class TypeOfValueNode>
-class clsDblLinkedList:private Node<TypeOfValueNode>
+
+template <class T>
+class clsDblLinkedList
 {
-	struct MyStruct
-	{
 
-	};
 public:
-	Node <TypeOfValueNode>* head = NULL;
 
-	void InsertInsertAtBeginning(TypeOfValueNode Value)
-	{
-		Node< TypeOfValueNode>* NewNode = new Node<TypeOfValueNode>();
-		NewNode->value = Value;
-		NewNode->prev = NULL;
-		NewNode->next = head;
+    class Node
+    {
 
-		if (head != NULL)
-			head->prev = NewNode;
+    public:
+        T value;
+        Node* next;
+        Node* prev;
+    };
 
-		head = NewNode;
-	}
+    Node* head = NULL;
 
-	Node< TypeOfValueNode>* Find(TypeOfValueNode Value)
-	{
-		Node< TypeOfValueNode>*current = head;
-		while (current != NULL)
-		{
-			if (current->value == Value)
-				return current;
-			current = current->next;
-		}
+    void InsertAtBeginning(T value)
+    {
 
-		return NULL;
-	}
+        /*
+            1-Create a new node with the desired value.
+            2-Set the next pointer of the new node to the current head of the list.
+            3-Set the previous pointer of the current head to the new node.
+            4-Set the new node as the new head of the list.
+        */
 
-	void InsertAfter(Node<TypeOfValueNode>* Current, TypeOfValueNode Value)
-	{
-		if (Current == NULL) return;
+        Node* newNode = new Node();
+        newNode->value = value;
+        newNode->next = head;
+        newNode->prev = NULL;
 
-		Node<TypeOfValueNode>* NewNode = new Node< TypeOfValueNode>();
-
-		NewNode->value = Value;
-		NewNode->prev = Current;
-		NewNode->next = Current->next;
-
-		if (Current->next != NULL)
-			Current->next->prev = NewNode;
-
-		Current->next = NewNode;
-	}
-
-	void DeleteFirstNode() {
-
-		/*
-			1-Store a reference to the head node in a temporary variable.
-			2-Update the head pointer to point to the next node in the list.
-			3-Set the previous pointer of the new head to NULL.
-			4-Delete the temporary reference to the old head node.
-		*/
-
-		if (head == NULL) {
-			return;
-		}
-		Node< TypeOfValueNode>* temp = head;
-		head = head->next;
-		if (head != NULL) {
-			head->prev = NULL;
-		}
-		delete temp;
-	}
-
-	void DeleteNode(Node<TypeOfValueNode>*& NodeToDelete) {
+        if (head != NULL) {
+            head->prev = newNode;
+        }
+        head = newNode;
 
 
-		/*
-			1-Set the next pointer of the previous node to the next pointer of the current node.
-			2-Set the previous pointer of the next node to the previous pointer of the current node.
-			3-Delete the current node.
-		*/
-		if (head == NULL || NodeToDelete == NULL) {
-			return;
-		}
-		if (head == NodeToDelete) {
-			head = NodeToDelete->next;
-		}
-		if (NodeToDelete->next != NULL) {
-			NodeToDelete->next->prev = NodeToDelete->prev;
-		}
-		if (NodeToDelete->prev != NULL) {
-			NodeToDelete->prev->next = NodeToDelete->next;
-		}
-		delete NodeToDelete;
-	}
+    }
 
-	void DeleteLastNode() {
+    // Print the linked list
+    void PrintList()
 
-		/*
-			1-Traverse the list to find the last node.
-			2-Set the next pointer of the second-to-last node to NULL.
-			3-Delete the last node.
-		*/
+    {
+        Node* Current = head;
 
-		if (head == NULL) {
-			return;
-		}
-		if (head->next == NULL) {
-			delete head;
-			head = NULL;
-			return;
-		}
-		Node<TypeOfValueNode>* current = head;
-		while (current->next->next != NULL) {
-			current = current->next;
-		}
-		Node<TypeOfValueNode>* temp = current->next;
-		current->next = NULL;
-		delete temp;
-	}
+        while (Current != NULL) {
+            cout << Current->value << " ";
+            Current = Current->next;
+        }
+        cout << "\n";
 
-	void Print()
-	{
-		Node<TypeOfValueNode>* current = head;
-		while (current != NULL)
-		{
-			cout << current->value << endl;
-			current = current->next;
-		}
-	}
+
+    }
+
+    Node* Find(T Value)
+    {
+        Node* Current = head;
+        while (Current != NULL) {
+
+            if (Current->value == Value)
+                return Current;
+
+            Current = Current->next;
+        }
+
+        return NULL;
+
+    }
+
+    void InsertAfter(Node* current, T value) {
+
+
+        /*  1 - Create a new node with the desired value.
+             2-Set the next pointer of the new node to the next node of the current node.
+             3-Set the previous pointer of the new node to the current node.
+             4-Set the next pointer of the current node to the new node.
+             5-Set the previous pointer of the next node to the new node(if it exists).
+        */
+
+        Node* newNode = new Node();
+        newNode->value = value;
+        newNode->next = current->next;
+        newNode->prev = current;
+
+        if (current->next != NULL) {
+            current->next->prev = newNode;
+        }
+        current->next = newNode;
+
+
+    }
+
+    void InsertAtEnd(T value) {
+
+        /*
+            1-Create a new node with the desired value.
+            2-Traverse the list to find the last node.
+            3-Set the next pointer of the last node to the new node.
+            4-Set the previous pointer of the new node to the last node.
+        */
+
+
+        Node* newNode = new Node();
+        newNode->value = value;
+        newNode->next = NULL;
+        if (head == NULL) {
+            newNode->prev = NULL;
+            head = newNode;
+        }
+        else {
+            Node* current = head;
+            while (current->next != NULL) {
+                current = current->next;
+            }
+            current->next = newNode;
+            newNode->prev = current;
+        }
+
+
+    }
+
+    void DeleteNode(Node*& NodeToDelete) {
+
+        /*
+            1-Set the next pointer of the previous node to the next pointer of the current node.
+            2-Set the previous pointer of the next node to the previous pointer of the current node.
+            3-Delete the current node.
+        */
+        if (head == NULL || NodeToDelete == NULL) {
+            return;
+        }
+        if (head == NodeToDelete) {
+            head = NodeToDelete->next;
+        }
+        if (NodeToDelete->next != NULL) {
+            NodeToDelete->next->prev = NodeToDelete->prev;
+        }
+        if (NodeToDelete->prev != NULL) {
+            NodeToDelete->prev->next = NodeToDelete->next;
+        }
+        delete NodeToDelete;
+
+
+    }
+
+    void DeleteFirstNode()
+    {
+
+        /*
+            1-Store a reference to the head node in a temporary variable.
+            2-Update the head pointer to point to the next node in the list.
+            3-Set the previous pointer of the new head to NULL.
+            4-Delete the temporary reference to the old head node.
+        */
+
+        if (head == NULL) {
+            return;
+        }
+        Node* temp = head;
+        head = head->next;
+        if (head != NULL) {
+            head->prev = NULL;
+        }
+        delete temp;
+
+    }
+
+    void DeleteLastNode() {
+
+        /*
+            1-Traverse the list to find the last node.
+            2-Set the next pointer of the second-to-last node to NULL.
+            3-Delete the last node.
+        */
+
+        if (head == NULL) {
+            return;
+        }
+
+        if (head->next == NULL) {
+            delete head;
+            head = NULL;
+            return;
+        }
+
+        Node* current = head;
+        // we need to find the node before last node.
+        while (current->next->next != NULL)
+        {
+            current = current->next;
+        }
+
+        Node* temp = current->next;
+        current->next = NULL;
+        delete temp;
+
+    }
+
 };
-
