@@ -213,6 +213,6 @@ public:
 
     bool IsEmpty()
     {
-        return (head == NULL);
+        return (_Size == 0 ? true : false);
     }
 };
