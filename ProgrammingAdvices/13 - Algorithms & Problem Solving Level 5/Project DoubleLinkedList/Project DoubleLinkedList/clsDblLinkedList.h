@@ -6,7 +6,7 @@ using namespace std;
 template <class T>
 class clsDblLinkedList
 {
-
+   
 public:
 
     class Node
@@ -17,7 +17,7 @@ public:
         Node* next;
         Node* prev;
     };
-
+  
     Node* head = NULL;
 
     void InsertAtBeginning(T value)
@@ -202,4 +202,17 @@ public:
 
     }
 
+    int size()
+    {
+        int count = 0;
+        Node* Current = head;
+
+        while (Current != NULL)
+        {
+            count++;
+            Current = Current->next;
+        }
+
+        return count;
+    }
 };
