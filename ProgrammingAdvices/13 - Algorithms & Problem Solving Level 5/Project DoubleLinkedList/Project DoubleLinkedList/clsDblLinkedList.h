@@ -6,7 +6,8 @@ using namespace std;
 template <class T>
 class clsDblLinkedList
 {
-   
+protected:
+    int _Size = 0;
 public:
 
     class Node
@@ -40,7 +41,7 @@ public:
         }
         head = newNode;
 
-
+        _Size++;
     }
 
     // Print the linked list
@@ -93,7 +94,7 @@ public:
         }
         current->next = newNode;
 
-
+        _Size++;
     }
 
     void InsertAtEnd(T value) {
@@ -122,7 +123,7 @@ public:
             newNode->prev = current;
         }
 
-
+        _Size++;
     }
 
     void DeleteNode(Node*& NodeToDelete) {
@@ -146,7 +147,7 @@ public:
         }
         delete NodeToDelete;
 
-
+        _Size--;
     }
 
     void DeleteFirstNode()
@@ -169,6 +170,7 @@ public:
         }
         delete temp;
 
+        _Size--;
     }
 
     void DeleteLastNode() {
@@ -186,6 +188,7 @@ public:
         if (head->next == NULL) {
             delete head;
             head = NULL;
+            _Size--;
             return;
         }
 
@@ -200,19 +203,11 @@ public:
         current->next = NULL;
         delete temp;
 
+        _Size--;
     }
 
     int size()
     {
-        int count = 0;
-        Node* Current = head;
-
-        while (Current != NULL)
-        {
-            count++;
-            Current = Current->next;
-        }
-
-        return count;
+        return _Size;
     }
 };
