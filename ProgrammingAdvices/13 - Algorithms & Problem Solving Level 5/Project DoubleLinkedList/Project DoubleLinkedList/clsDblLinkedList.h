@@ -218,14 +218,10 @@ public:
 
     void Clear()
     {
-        while (head != NULL)
+        while (_Size > 0)
         {
-            Node* current = head;
-            head = head->next;
-            delete current;
-            current = head;
+            DeleteFirstNode();
         }
-        _Size = 0;
     }
 
 };
