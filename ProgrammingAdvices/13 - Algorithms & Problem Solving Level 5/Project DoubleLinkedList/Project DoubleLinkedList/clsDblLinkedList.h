@@ -232,9 +232,8 @@ public:
             NewLinkedList.InsertAtBeginning(head->value);
             DeleteFirstNode();
         }
-        this->Clear();
-        head = NewLinkedList.head;
-        _Size = NewLinkedList.size();
+        *this = NewLinkedList;
+
         
     }
 };
