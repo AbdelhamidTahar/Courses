@@ -9,13 +9,9 @@ int main()
 
     clsDblLinkedList <int> MydblLinkedList;
 
-    if (MydblLinkedList.IsEmpty())
-        cout << "Yes Is Empty\n";
-    else
-        cout << "No is Not Empty\n";
 
-    MydblLinkedList.Clear();
-    cout << "Size After clear is: " << MydblLinkedList.size() << endl;
+
+
 
     MydblLinkedList.InsertAtBeginning(5);
     MydblLinkedList.InsertAtBeginning(4);
@@ -27,15 +23,20 @@ int main()
     cout << "\nLinked List Contenet:\n";
     MydblLinkedList.PrintList();
     cout << "Size is: " << MydblLinkedList.size() << endl;
-    MydblLinkedList.Clear();
-    cout << "Size After clear is: " << MydblLinkedList.size() << endl;
+
     cout << "_____________________________________\n";
 
-    if (MydblLinkedList.IsEmpty())
-        cout << "Yes Is Empty\n";
-    else
-        cout << "No is Not Empty\n";
 
+    MydblLinkedList.Revers();
+
+
+    cout << "_____________________________________\n";
+    cout << "\nLinked List Contenet After Revors:\n";
+    MydblLinkedList.PrintList();
+    MydblLinkedList.InsertAtEnd(00);
+    cout << "Size is: " << MydblLinkedList.size() << endl;
+
+    cout << "_____________________________________\n";
 
     system("pause>0");
 

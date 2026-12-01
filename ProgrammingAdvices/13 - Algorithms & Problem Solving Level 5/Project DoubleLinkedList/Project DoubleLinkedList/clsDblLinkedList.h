@@ -224,4 +224,17 @@ public:
         }
     }
 
+    void Revers()
+    {
+        clsDblLinkedList<T> NewLinkedList;
+        while (head != NULL)
+        {
+            NewLinkedList.InsertAtBeginning(head->value);
+            DeleteFirstNode();
+        }
+        this->Clear();
+        head = NewLinkedList.head;
+        _Size = NewLinkedList.size();
+        
+    }
 };
