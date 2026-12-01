@@ -225,34 +225,23 @@ public:
         }
     }
 
-    void Revers1()
+
+    void Reverse()
     {
-        clsDblLinkedList<T> NewLinkedList;
-        while (head != NULL)
+        Node* current = head;
+        Node* Temp = nullptr;
+
+        while (current != nullptr)
         {
-            NewLinkedList.InsertAtBeginning(head->value);
-            DeleteFirstNode();
+            Temp = current->prev;
+            current->prev = current->next;
+            current->next = Temp;
+
+            current = current->prev;
         }
-        *this = NewLinkedList;
 
-        
-    }
-
-    void Revers2()
-    {
-        Node* current =NULL;
-        while (head != NULL)
-        {
-            current = head;
-            head = head->next;
-
-            Node* Temp;
-
-            Temp = current->next;
-            current->next = current->prev;
-            current->prev = Temp;
-
-        }
-        head = current;
+        if (Temp != nullptr)
+            head = Temp->prev;
+       
     }
 };

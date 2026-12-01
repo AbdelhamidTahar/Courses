@@ -27,7 +27,7 @@ int main()
     cout << "_____________________________________\n";
 
 
-    MydblLinkedList.Revers2();
+    MydblLinkedList.Reverse();
 
 
     cout << "_____________________________________\n";
