@@ -27,13 +27,13 @@ int main()
     cout << "_____________________________________\n";
 
 
-    MydblLinkedList.Revers();
+    MydblLinkedList.Revers2();
 
 
     cout << "_____________________________________\n";
     cout << "\nLinked List Contenet After Revors:\n";
-    MydblLinkedList.PrintList();
     MydblLinkedList.InsertAtEnd(00);
+    MydblLinkedList.PrintList();
     cout << "Size is: " << MydblLinkedList.size() << endl;
 
     cout << "_____________________________________\n";

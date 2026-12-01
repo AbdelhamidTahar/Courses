@@ -8,6 +8,7 @@ class clsDblLinkedList
 {
 protected:
     int _Size = 0;
+
 public:
 
     class Node
@@ -224,7 +225,7 @@ public:
         }
     }
 
-    void Revers()
+    void Revers1()
     {
         clsDblLinkedList<T> NewLinkedList;
         while (head != NULL)
@@ -235,5 +236,23 @@ public:
         *this = NewLinkedList;
 
         
+    }
+
+    void Revers2()
+    {
+        Node* current =NULL;
+        while (head != NULL)
+        {
+            current = head;
+            head = head->next;
+
+            Node* Temp;
+
+            Temp = current->next;
+            current->next = current->prev;
+            current->prev = Temp;
+
+        }
+        head = current;
     }
 };
