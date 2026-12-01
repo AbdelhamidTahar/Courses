@@ -1,7 +1,7 @@
 #include <iostream>
 #include "clsDblLinkedList.h"
-
 using namespace std;
+
 
 
 int main()
@@ -14,6 +14,9 @@ int main()
     else
         cout << "No is Not Empty\n";
 
+    MydblLinkedList.Clear();
+    cout << "Size After clear is: " << MydblLinkedList.size() << endl;
+
     MydblLinkedList.InsertAtBeginning(5);
     MydblLinkedList.InsertAtBeginning(4);
     MydblLinkedList.InsertAtBeginning(3);
@@ -24,6 +27,8 @@ int main()
     cout << "\nLinked List Contenet:\n";
     MydblLinkedList.PrintList();
     cout << "Size is: " << MydblLinkedList.size() << endl;
+    MydblLinkedList.Clear();
+    cout << "Size After clear is: " << MydblLinkedList.size() << endl;
     cout << "_____________________________________\n";
 
     if (MydblLinkedList.IsEmpty())

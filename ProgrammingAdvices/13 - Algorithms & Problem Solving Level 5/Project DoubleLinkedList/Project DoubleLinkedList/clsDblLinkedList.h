@@ -215,4 +215,17 @@ public:
     {
         return (_Size == 0 ? true : false);
     }
+
+    void Clear()
+    {
+        while (head != NULL)
+        {
+            Node* current = head;
+            head = head->next;
+            delete current;
+            current = head;
+        }
+        _Size = 0;
+    }
+
 };
