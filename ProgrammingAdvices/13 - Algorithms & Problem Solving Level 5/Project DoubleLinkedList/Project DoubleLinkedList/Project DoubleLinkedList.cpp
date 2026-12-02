@@ -35,8 +35,11 @@ int main()
     MydblLinkedList.InsertAtEnd(00);
     MydblLinkedList.PrintList();
     cout << "Size is: " << MydblLinkedList.size() << endl;
-
     cout << "_____________________________________\n";
+
+
+
+ 
 
     system("pause>0");
 
