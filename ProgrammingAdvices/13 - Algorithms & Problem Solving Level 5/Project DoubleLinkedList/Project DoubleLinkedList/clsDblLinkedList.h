@@ -304,4 +304,37 @@ public:
         return false;
     }
 
+    void InsertBefore(Node* ItemNode, T Value)
+    {
+        Node* NewNode = new Node();
+
+        NewNode->value = Value;
+        NewNode->next = ItemNode;
+        NewNode->prev = ItemNode->prev;
+
+        ItemNode->prev = NewNode;
+
+        if (NewNode->prev == NULL)
+            head = NewNode;
+        else
+        {
+            NewNode->prev->next = NewNode;
+        }
+
+        _Size++;
+    }
+
+    bool InsertBefore(int Index, T Value)
+    {
+        Node* ItemNode = GetNode(Index);
+        if (ItemNode != NULL)
+        {
+            InsertBefore(ItemNode, Value);
+            return true;
+        }
+
+        return false;
+
+    }
+
 };
