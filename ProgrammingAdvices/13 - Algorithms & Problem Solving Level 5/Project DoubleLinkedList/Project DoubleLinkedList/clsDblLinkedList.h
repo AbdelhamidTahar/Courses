@@ -292,12 +292,16 @@ public:
 
     }
 
-    void InsertAfter(int Index, T Value)
+    bool InsertAfter(int Index, T Value)
     {
-        Node* NodeToInsertAfter = GetNode(Index);
-        if (NodeToInsertAfter != NULL)
-            InsertAfter(NodeToInsertAfter, Value);
+        Node* ItemNode = GetNode(Index);
+        if (ItemNode != NULL)
+        {
+            InsertAfter(ItemNode, Value);
+            return true;
+        }
 
+        return false;
     }
 
 };
