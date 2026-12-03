@@ -292,4 +292,12 @@ public:
 
     }
 
+    void InsertAfter(int Index, T Value)
+    {
+        Node* NodeToInsertAfter = GetNode(Index);
+        if (NodeToInsertAfter != NULL)
+            InsertAfter(NodeToInsertAfter, Value);
+
+    }
+
 };

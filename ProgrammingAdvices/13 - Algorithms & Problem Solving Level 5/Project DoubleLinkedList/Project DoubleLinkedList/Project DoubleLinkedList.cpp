@@ -24,7 +24,7 @@ int main()
 
 
 
-    MydblLinkedList.UpdateItem(2, 900);
+    MydblLinkedList.InsertAfter(-1, 900);
  
     cout << "_____________________________________\n";
     cout << "\nLinked List Contenet After Revors:\n";
