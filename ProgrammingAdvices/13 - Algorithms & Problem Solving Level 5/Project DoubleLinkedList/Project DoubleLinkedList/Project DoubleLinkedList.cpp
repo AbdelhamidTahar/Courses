@@ -39,6 +39,7 @@ int main()
 
 
 
+    cout << MydblLinkedList.GetItem(100) << endl;
  
 
     system("pause>0");
