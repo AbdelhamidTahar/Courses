@@ -278,11 +278,18 @@ public:
 
     }
 
-    void UpdateItem(int Index, T Value)
+    bool UpdateItem(int Index, T Value)
     {
-        Node* Item = this->GetNode(Index);
-        if (Item != NULL)
-            Item->value = Value;
+        Node* ItemNode = GetNode(Index);
+
+        if (ItemNode != NULL)
+        {
+            ItemNode->value = Value;
+            return true;
+        }
+
+        return false;
+
     }
 
 };
