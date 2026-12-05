@@ -51,7 +51,40 @@ public:
 		return _MyList.GetItem(Size() - 1);
 	}
 
+	T GetItem(int Index)
+	{
+		return _MyList.GetItem(Index);
+	}
 
+	void Revorse()
+	{
+		_MyList.Reverse();
+	}
+
+	bool UpdateItem(int Index, T Value)
+	{
+		return _MyList.UpdateItem(Index, Value);
+	}
+
+	void InsertAfter(int Index, T Value)
+	{
+		_MyList.InsertAfter(Index, Value);
+	}
+
+	void InsertAtFront(T Value)
+	{
+		_MyList.InsertAtBeginning(Value);
+	}
+
+	void InsertAtBack(T Value)
+	{
+		_MyList.InsertAtEnd(Value);
+	}
+
+	void Clear()
+	{
+		_MyList.Clear();
+	}
 
 };
 
