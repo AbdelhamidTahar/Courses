@@ -6,8 +6,8 @@ int main()
 {
 
 	clsMyQueue<int> MyQueue;
-	MyQueue.Push(54);
-	MyQueue.Push(100);
+	MyQueue.push(54);
+	MyQueue.push(100);
 	MyQueue.Print();
 
 	cout << MyQueue.front() << endl;

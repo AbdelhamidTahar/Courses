@@ -1,4 +1,5 @@
 #pragma once
+
 #include <iostream>
 using namespace std;
 
@@ -6,6 +7,7 @@ using namespace std;
 template <class T>
 class clsDblLinkedList
 {
+
 protected:
     int _Size = 0;
 
@@ -19,7 +21,7 @@ public:
         Node* next;
         Node* prev;
     };
-  
+
     Node* head = NULL;
 
     void InsertAtBeginning(T value)
@@ -41,8 +43,8 @@ public:
             head->prev = newNode;
         }
         head = newNode;
-
         _Size++;
+
     }
 
     // Print the linked list
@@ -56,7 +58,7 @@ public:
             Current = Current->next;
         }
         cout << "\n";
-
+        delete Current;
 
     }
 
@@ -94,8 +96,8 @@ public:
             current->next->prev = newNode;
         }
         current->next = newNode;
-
         _Size++;
+
     }
 
     void InsertAtEnd(T value) {
@@ -123,8 +125,8 @@ public:
             current->next = newNode;
             newNode->prev = current;
         }
-
         _Size++;
+
     }
 
     void DeleteNode(Node*& NodeToDelete) {
@@ -170,7 +172,6 @@ public:
             head->prev = NULL;
         }
         delete temp;
-
         _Size--;
     }
 
@@ -189,7 +190,6 @@ public:
         if (head->next == NULL) {
             delete head;
             head = NULL;
-            _Size--;
             return;
         }
 
@@ -203,11 +203,10 @@ public:
         Node* temp = current->next;
         current->next = NULL;
         delete temp;
-
         _Size--;
     }
 
-    int size()
+    int Size()
     {
         return _Size;
     }
@@ -215,6 +214,7 @@ public:
     bool IsEmpty()
     {
         return (_Size == 0 ? true : false);
+
     }
 
     void Clear()
@@ -225,23 +225,21 @@ public:
         }
     }
 
-    void Reverse()
+
+    void  Reverse()
     {
         Node* current = head;
-        Node* Temp = nullptr;
-
-        while (current != nullptr)
-        {
-            Temp = current->prev;
+        Node* temp = nullptr;
+        while (current != nullptr) {
+            temp = current->prev;
             current->prev = current->next;
-            current->next = Temp;
-
+            current->next = temp;
             current = current->prev;
         }
 
-        if (Temp != nullptr)
-            head = Temp->prev;
-       
+        if (temp != nullptr) {
+            head = temp->prev;
+        }
     }
 
     Node* GetNode(int Index)
@@ -265,7 +263,7 @@ public:
 
         return Current;
     }
-  
+
     T GetItem(int Index)
     {
 
@@ -278,63 +276,32 @@ public:
 
     }
 
-    bool UpdateItem(int Index, T Value)
+    bool UpdateItem(int Index, T NewValue)
     {
         Node* ItemNode = GetNode(Index);
 
         if (ItemNode != NULL)
         {
-            ItemNode->value = Value;
+            ItemNode->value = NewValue;
             return true;
         }
-
-        return false;
-
-    }
-
-    bool InsertAfter(int Index, T Value)
-    {
-        Node* ItemNode = GetNode(Index);
-        if (ItemNode != NULL)
-        {
-            InsertAfter(ItemNode, Value);
-            return true;
-        }
-
-        return false;
-    }
-
-    void InsertBefore(Node* ItemNode, T Value)
-    {
-        Node* NewNode = new Node();
-
-        NewNode->value = Value;
-        NewNode->next = ItemNode;
-        NewNode->prev = ItemNode->prev;
-
-        ItemNode->prev = NewNode;
-
-        if (NewNode->prev == NULL)
-            head = NewNode;
         else
-        {
-            NewNode->prev->next = NewNode;
-        }
+            return false;
 
-        _Size++;
     }
 
-    bool InsertBefore(int Index, T Value)
+
+    bool InsertAfter(int Index, T value)
     {
         Node* ItemNode = GetNode(Index);
         if (ItemNode != NULL)
         {
-            InsertBefore(ItemNode, Value);
+            InsertAfter(ItemNode, value);
             return true;
         }
-
-        return false;
-
+        else
+            return false;
     }
+
 
 };
