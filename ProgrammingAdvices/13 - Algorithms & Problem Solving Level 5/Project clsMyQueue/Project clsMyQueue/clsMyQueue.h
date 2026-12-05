@@ -61,17 +61,17 @@ public:
 		_MyList.Reverse();
 	}
 
-	bool UpdateItem(int Index, T Value)
+	void UpdateItem(int Index, T NewValue)
 	{
-		return _MyList.UpdateItem(Index, Value);
+		return _MyList.UpdateItem(Index, NewValue);
 	}
 
 	void InsertAfter(int Index, T Value)
 	{
-		_MyList.InsertAfter(Index, Value);
+		_MyList.InsertAfter(Index, NewValue);
 	}
 
-	void InsertAtFront(T Value)
+	void InsertAtFront(T NewValue)
 	{
 		_MyList.InsertAtBeginning(Value);
 	}
