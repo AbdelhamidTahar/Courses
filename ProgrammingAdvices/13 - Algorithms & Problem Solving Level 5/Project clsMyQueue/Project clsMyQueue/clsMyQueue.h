@@ -20,7 +20,6 @@ public:
 		_MyList.InsertAtEnd(Item);
 	}
 
-
 	void pop()
 	{
 		_MyList.DeleteFirstNode();
@@ -63,15 +62,15 @@ public:
 
 	void UpdateItem(int Index, T NewValue)
 	{
-		return _MyList.UpdateItem(Index, NewValue);
+		_MyList.UpdateItem(Index, NewValue);
 	}
 
 	void InsertAfter(int Index, T Value)
 	{
-		_MyList.InsertAfter(Index, NewValue);
+		_MyList.InsertAfter(Index, Value);
 	}
 
-	void InsertAtFront(T NewValue)
+	void InsertAtFront(T Value)
 	{
 		_MyList.InsertAtBeginning(Value);
 	}

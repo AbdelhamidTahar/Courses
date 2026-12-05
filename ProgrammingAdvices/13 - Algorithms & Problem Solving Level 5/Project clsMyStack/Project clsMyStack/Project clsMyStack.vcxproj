@@ -142,7 +142,6 @@
     <ClCompile Include="Project clsMyStack.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="clsDblLinkedList.h" />
     <ClInclude Include="clsMyStack.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

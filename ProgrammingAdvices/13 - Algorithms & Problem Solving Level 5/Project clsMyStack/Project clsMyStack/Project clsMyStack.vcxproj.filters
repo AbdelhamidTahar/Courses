@@ -23,8 +23,5 @@
     <ClInclude Include="clsMyStack.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="clsDblLinkedList.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
   </ItemGroup>
 </Project>
