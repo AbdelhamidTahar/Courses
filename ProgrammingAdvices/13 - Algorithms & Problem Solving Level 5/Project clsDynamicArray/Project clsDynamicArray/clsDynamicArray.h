@@ -77,13 +77,14 @@ public:
 		delete[] OriginalArray;
 		OriginalArray = _TempArray;
 
-		
 	}
 
 	T GetItem(int Index)
 	{
 		if (!_IsIndexInRange(Index))
-			return NULL;
+			//return Defulte Value Of Type "T".
+			return T();
+
 
 		return OriginalArray[Index];
 	}
@@ -103,8 +104,16 @@ public:
 
 	void Clear()
 	{
-		delete OriginalArray;
 		_Size = 0;
+		_TempArray = new T[0];
+		delete[] OriginalArray;
+		OriginalArray = _TempArray;
+
+
+		// MY CODE
+		//delete[] OriginalArray;
+		//OriginalArray = nullptr;
+		//_Size = 0;
 	}
 };
 

@@ -1,6 +1,3 @@
-//ProgrammingAdvices.com
-//Mohammed Abu-Hadhoud
-
 #include <iostream>
 #include "clsDynamicArray.h"
 
@@ -34,6 +31,12 @@ int main()
     MyDynamicArray.Clear();
 
     cout << "\nArray Items after clear: \n";
+    MyDynamicArray.PrintList();
+
+
+    MyDynamicArray.Resize(9);
+
+    cout << "\nArray Items after reverse: \n";
     MyDynamicArray.PrintList();
 
     system("pause>0");
