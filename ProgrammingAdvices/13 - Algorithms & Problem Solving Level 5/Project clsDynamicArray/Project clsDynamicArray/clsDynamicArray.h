@@ -6,34 +6,44 @@ template<class T>
 class clsDynamicArray
 {
 private:
-	T* _DynamicArray;
+
 	int _Size = 0;
 
 	bool _IsIndexInRange(int Index)
 	{
 		return (Index >= 0 && Index <= _Size - 1);
 	}
-
+protected:
+	T* OriginalArray;
 public:
-	clsDynamicArray(int LengthofArray = 0)
+	clsDynamicArray(int Size = 0)
 	{
-		_DynamicArray = new T[LengthofArray];
-		_Size = LengthofArray;
+		if (Size < 0)
+			Size = 0;
+
+		_Size = Size;
+		OriginalArray = new T[_Size];
+		
 	}
 
-	bool SetItem(int Index, T ItemValue)
+	~clsDynamicArray()
+	{
+		delete[] OriginalArray;
+	}
+
+	bool SetItem(int Index, T Value)
 	{
 		if (!_IsIndexInRange(Index))
 			return false;
 
-		_DynamicArray[Index] = ItemValue;
+		OriginalArray[Index] = Value;
 		return true;
 
 	}
 
 	bool IsEmpty()
 	{
-		return (_Size == 0);
+		return (_Size == 0 ? true : false);
 	}
 
 	int Size()
@@ -43,9 +53,9 @@ public:
 
 	void PrintList()
 	{
-		for (int i = 0; i <= _Size; i++)
+		for (int i = 0; i <= _Size-1; i++)
 		{
-			cout << _DynamicArray[i] << " ";
+			cout << OriginalArray[i] << " ";
 		}
 	}
 };
