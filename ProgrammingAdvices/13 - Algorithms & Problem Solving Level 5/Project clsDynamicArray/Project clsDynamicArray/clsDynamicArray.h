@@ -121,21 +121,22 @@ public:
 		if (!_IsIndexInRange(Index))
 			return false;
 
-		_TempArray = new T[_Size - 1];
-		int Count = 0;
-		for (int i = 0; i < _Size; i++)
+		_Size--;
+		_TempArray = new T[_Size];
+
+		for (int i = 0; i < Index; i++)
 		{
-			if (i != Index)
-			{
-				_TempArray[Count] = OriginalArray[i];
-				Count++;
-			}
-			
+		  _TempArray[i] = OriginalArray[i];
 		}
+
+		for (int i = Index + 1; i < _Size + 1; i++)
+		{
+			_TempArray[i - 1] = OriginalArray[i];
+		}
+
 		delete[] OriginalArray;
 		OriginalArray = _TempArray;
 		_TempArray = nullptr;
-		_Size--;
 		return true;
 	}
 };

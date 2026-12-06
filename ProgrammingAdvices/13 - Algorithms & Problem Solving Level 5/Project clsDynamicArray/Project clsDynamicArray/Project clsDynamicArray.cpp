@@ -26,15 +26,6 @@ int main()
     MyDynamicArray.DeleteItemAt(20);
     MyDynamicArray.PrintList();
 
-
-
-
-   
-
-
-    
-
-
     system("pause>0");
 
 
