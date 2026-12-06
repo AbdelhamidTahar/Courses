@@ -79,5 +79,32 @@ public:
 
 		
 	}
+
+	T GetItem(int Index)
+	{
+		if (!_IsIndexInRange(Index))
+			return NULL;
+
+		return OriginalArray[Index];
+	}
+
+	void Reverse()
+	{
+		_TempArray = new T [_Size];
+		int Count = 0;
+		for (int i = _Size - 1; i >= 0; i--)
+		{
+			_TempArray[Count] = OriginalArray[i];
+			Count++;
+		}
+		delete[] OriginalArray;
+		OriginalArray = _TempArray;
+	}
+
+	void Clear()
+	{
+		delete OriginalArray;
+		_Size = 0;
+	}
 };
 
