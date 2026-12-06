@@ -11,7 +11,7 @@ int main()
 
 	MyDynamicArray.PrintList();
 	cout << endl;
-	MyDynamicArray.Resize(4);
+	MyDynamicArray.Resize(0);
 	cout << endl;
 	MyDynamicArray.PrintList();
 	cout << endl;

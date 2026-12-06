@@ -8,7 +8,7 @@ class clsDynamicArray
 private:
 
 	int _Size = 0;
-
+	T* _TempArray;
 	bool _IsIndexInRange(int Index)
 	{
 		return (Index >= 0 && Index <= _Size - 1);
@@ -53,38 +53,31 @@ public:
 
 	void PrintList()
 	{
-		for (int i = 0; i <= _Size-1; i++)
+		for (int i = 0; i < _Size; i++)
 		{
 			cout << OriginalArray[i] << " ";
 		}
 	}
 
-	void Resize(int NewLengthOfArray)
+	void Resize(int NewSize)
 	{
-		if (NewLengthOfArray < 0)
-			return;
+		if (NewSize < 0)
+			_Size = 0;
 
-		if (NewLengthOfArray == 0)
+		if (NewSize < _Size)
+			_Size = NewSize;
+
+		_TempArray = new T [NewSize];
+
+		for (int i = 0; i < _Size; i++)
 		{
-			delete[] OriginalArray;
-			OriginalArray = NULL;
-			_Size = NewLengthOfArray;
-			return;
+			_TempArray[i] = OriginalArray[i];
 		}
-
-		T* NewOriginalArray = new T [NewLengthOfArray];
-		for (int i = 0; i <= NewLengthOfArray - 1; i++)
-		{
-			if (_IsIndexInRange(i))
-				NewOriginalArray[i] = OriginalArray[i];
-			else
-				break;
-		}
-
+		_Size = NewSize;
 		delete[] OriginalArray;
-		OriginalArray = NewOriginalArray;
-		NewOriginalArray = NULL;
-		_Size = NewLengthOfArray;
+		OriginalArray = _TempArray;
+
+		
 	}
 };
 
