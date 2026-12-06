@@ -115,5 +115,28 @@ public:
 		//OriginalArray = nullptr;
 		//_Size = 0;
 	}
+
+	bool DeleteItemAt(int Index)
+	{
+		if (!_IsIndexInRange(Index))
+			return false;
+
+		_TempArray = new T[_Size - 1];
+		int Count = 0;
+		for (int i = 0; i < _Size; i++)
+		{
+			if (i != Index)
+			{
+				_TempArray[Count] = OriginalArray[i];
+				Count++;
+			}
+			
+		}
+		delete[] OriginalArray;
+		OriginalArray = _TempArray;
+		_TempArray = nullptr;
+		_Size--;
+		return true;
+	}
 };
 

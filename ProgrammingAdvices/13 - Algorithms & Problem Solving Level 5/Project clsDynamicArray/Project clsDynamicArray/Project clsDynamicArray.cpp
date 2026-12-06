@@ -20,24 +20,20 @@ int main()
 
     MyDynamicArray.PrintList();
 
-    cout << "\nItem(2): " << MyDynamicArray.GetItem(2) << "\n";
 
+    cout << endl;
 
-    MyDynamicArray.Reverse();
-
-    cout << "\nArray Items after reverse: \n";
-    MyDynamicArray.PrintList();
-
-    MyDynamicArray.Clear();
-
-    cout << "\nArray Items after clear: \n";
+    MyDynamicArray.DeleteItemAt(20);
     MyDynamicArray.PrintList();
 
 
-    MyDynamicArray.Resize(9);
 
-    cout << "\nArray Items after reverse: \n";
-    MyDynamicArray.PrintList();
+
+   
+
+
+    
+
 
     system("pause>0");
 
