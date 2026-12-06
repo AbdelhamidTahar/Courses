@@ -58,5 +58,29 @@ public:
 			cout << OriginalArray[i] << " ";
 		}
 	}
+
+	void Resize(int NewLengthOfArray)
+	{
+		if (NewLengthOfArray < 0)
+			return;
+
+		if (NewLengthOfArray == 0)
+		{
+			delete[] OriginalArray;
+			OriginalArray = NULL;
+		}
+
+		T* NewOriginalArray = new T [NewLengthOfArray];
+		for (int i = 0; i <= NewLengthOfArray - 1; i++)
+		{
+			if(_IsIndexInRange(i))
+			 NewOriginalArray[i] = OriginalArray[i];
+		}
+
+		delete[] OriginalArray;
+		OriginalArray = NewOriginalArray;
+		NewOriginalArray = NULL;
+		_Size = NewLengthOfArray;
+	}
 };
 
