@@ -68,13 +68,17 @@ public:
 		{
 			delete[] OriginalArray;
 			OriginalArray = NULL;
+			_Size = NewLengthOfArray;
+			return;
 		}
 
 		T* NewOriginalArray = new T [NewLengthOfArray];
 		for (int i = 0; i <= NewLengthOfArray - 1; i++)
 		{
-			if(_IsIndexInRange(i))
-			 NewOriginalArray[i] = OriginalArray[i];
+			if (_IsIndexInRange(i))
+				NewOriginalArray[i] = OriginalArray[i];
+			else
+				break;
 		}
 
 		delete[] OriginalArray;
