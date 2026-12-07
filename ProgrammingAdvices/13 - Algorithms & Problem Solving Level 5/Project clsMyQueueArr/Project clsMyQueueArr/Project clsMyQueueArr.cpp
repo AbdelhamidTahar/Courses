@@ -17,7 +17,7 @@ int main()
 
 	cout << MyQueue.GetItem(1) << endl;
 
-	MyQueue.Revorse();
+	MyQueue.Reverse();
 	MyQueue.Print();
 	cout << endl;
 

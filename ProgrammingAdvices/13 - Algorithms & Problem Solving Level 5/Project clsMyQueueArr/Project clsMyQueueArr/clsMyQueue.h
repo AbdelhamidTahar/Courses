@@ -55,7 +55,7 @@ public:
 		return _MyList.GetItem(Index);
 	}
 
-	void Revorse()
+	void Reverse()
 	{
 		_MyList.Reverse();
 	}
