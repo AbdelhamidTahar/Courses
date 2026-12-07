@@ -139,5 +139,30 @@ public:
 		_TempArray = nullptr;
 		return true;
 	}
+
+	void DeleteFirstItem()
+	{
+		_Size--;
+		_TempArray =  new T [_Size];
+
+		for (int i = 0; i < _Size; i++)
+			_TempArray[i] = OriginalArray[i + 1];
+
+		delete[]OriginalArray;
+		OriginalArray = _TempArray;
+	}
+
+	void DeleteLastItem()
+	{
+		_Size--;
+		_TempArray = new T [_Size];
+
+		for (int i = 0; i < _Size; i++)
+			_TempArray[i] = OriginalArray[i];
+
+		delete[]OriginalArray;
+		OriginalArray = _TempArray;
+	}
+
 };
 

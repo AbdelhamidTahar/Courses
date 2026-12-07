@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Project clsDynamicArray/Project clsDynamicArray.vcxproj" />
+  <Project Path="Project clsDynamicArray/Project clsDynamicArray.vcxproj" Id="cb912921-063b-4b88-8a89-59ca867aa292" />
 </Solution>

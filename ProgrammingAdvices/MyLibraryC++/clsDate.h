@@ -20,6 +20,12 @@ private:
 	short _Year = 1900;
 
 public:
+	struct Date
+	{
+		int Years;
+		int Months;
+		int Days;
+	};
 
 	clsDate()
 	{
