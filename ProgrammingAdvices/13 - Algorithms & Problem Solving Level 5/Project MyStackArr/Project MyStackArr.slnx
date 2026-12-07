@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Project MyStackArr/Project MyStackArr.vcxproj" Id="e28abb3c-f7d6-4b84-942d-46099ed01dc7" />
+</Solution>

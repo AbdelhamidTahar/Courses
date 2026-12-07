@@ -142,7 +142,7 @@
     <ClCompile Include="Project clsMyQueueArr.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="clsMyQueue.h" />
+    <ClInclude Include="clsMyQueueArr.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

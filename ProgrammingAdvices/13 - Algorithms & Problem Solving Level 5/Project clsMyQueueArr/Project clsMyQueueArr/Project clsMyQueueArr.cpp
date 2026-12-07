@@ -1,5 +1,5 @@
 #include <iostream>
-#include "clsMyQueue.h"
+#include "clsMyQueueArr.h"
 using namespace std;
 
 int main()
