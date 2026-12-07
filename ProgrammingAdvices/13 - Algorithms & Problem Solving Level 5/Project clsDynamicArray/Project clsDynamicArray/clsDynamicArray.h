@@ -142,26 +142,12 @@ public:
 
 	void DeleteFirstItem()
 	{
-		_Size--;
-		_TempArray =  new T [_Size];
-
-		for (int i = 0; i < _Size; i++)
-			_TempArray[i] = OriginalArray[i + 1];
-
-		delete[]OriginalArray;
-		OriginalArray = _TempArray;
+		DeleteItemAt(0);
 	}
 
 	void DeleteLastItem()
 	{
-		_Size--;
-		_TempArray = new T [_Size];
-
-		for (int i = 0; i < _Size; i++)
-			_TempArray[i] = OriginalArray[i];
-
-		delete[]OriginalArray;
-		OriginalArray = _TempArray;
+		DeleteItemAt(_Size - 1);
 	}
 
 };
