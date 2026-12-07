@@ -177,18 +177,20 @@ public:
 
 		_Size++;
 		_TempArray =  new T [_Size];
-		int Count = 0;
 
-		for (int i = 0; i < _Size; i++)
+
+		for (int i = 0; i < Index; i++)
 		{
-			if (i == Index)
-				_TempArray[i] = Value;
-			else
-			{
-				_TempArray[i] = OriginalArray[Count];
-				Count++;
-			}
+	    	_TempArray[i] = OriginalArray[i];
 		}
+
+		_TempArray[Index] = Value;
+
+		for (int i = Index; i < _Size-1; i++)
+		{
+			_TempArray[i + 1] = OriginalArray[i];
+		}
+
 		delete [] OriginalArray;
 		OriginalArray = _TempArray;
 		return true;
