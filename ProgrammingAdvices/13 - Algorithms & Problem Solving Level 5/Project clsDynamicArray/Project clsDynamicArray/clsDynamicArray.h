@@ -150,5 +150,22 @@ public:
 		DeleteItemAt(_Size - 1);
 	}
 
+	int Find(int ItemValue)
+	{
+		for (int i = 0; i < _Size; i++)
+		{
+			if (OriginalArray[i] == ItemValue)
+				return i;
+		}
+		return -1;
+	}
+
+	void DeleteItem(int Itemvalue)
+	{
+		int IndexOfItem = Find(Itemvalue);
+		if (IndexOfItem != -1)
+			DeleteItemAt(IndexOfItem);
+	}
+
 };
 

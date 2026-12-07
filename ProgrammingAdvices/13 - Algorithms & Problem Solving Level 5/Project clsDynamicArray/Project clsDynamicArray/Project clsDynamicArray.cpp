@@ -17,15 +17,16 @@ int main()
     MyDynamicArray.PrintList();
 
     cout << endl;
-    MyDynamicArray.DeleteFirstItem();
-    MyDynamicArray.PrintList();
 
+    if (MyDynamicArray.Find(44) != -1)
+        cout << "Yes\n";
+    else
+        cout << "No\n";
 
-    cout << endl;
-    MyDynamicArray.DeleteLastItem();
+    MyDynamicArray.DeleteItem(50);
     MyDynamicArray.PrintList();
 
     system("pause>0");
 
-
+ 
 }
