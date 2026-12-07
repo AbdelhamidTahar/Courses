@@ -196,5 +196,34 @@ public:
 		return true;
 	}
 
+	bool InsertBefore(int Index, T Value)
+	{
+		return InsertAt(Index, Value);
+	}
+
+	bool InsertAfter(int Index, T Value)
+	{
+		if (!_IsIndexInRange(Index))
+			return false;
+
+		_Size++;
+		_TempArray = new T[_Size];
+
+		for (int i = 0; i <= Index; i++)
+		{
+			_TempArray[i] = OriginalArray[i];
+		}
+
+		_TempArray[Index +1] = Value;
+
+		for (int i = Index +1; i < _Size-1; i++)
+		{
+			_TempArray[i+1] = OriginalArray[i];
+		}
+		delete []OriginalArray;
+		OriginalArray = _TempArray;
+		return true;
+	}
+
 };
 
