@@ -225,5 +225,15 @@ public:
 		return true;
 	}
 
+	bool InsertAtBegining(T Value)
+	{
+		return InsertBefore(0, Value);
+	}
+
+	bool InsertAtEnd(T Value)
+	{
+		return InsertAfter(_Size - 1, Value);
+	}
+
 };
 
