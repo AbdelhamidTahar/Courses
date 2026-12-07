@@ -28,7 +28,7 @@ public:
 
 		_Size = Size;
 		OriginalArray = new T[_Size];
-		
+
 	}
 
 	~clsDynamicArray()
@@ -72,7 +72,7 @@ public:
 		if (NewSize < _Size)
 			_Size = NewSize;
 
-		_TempArray = new T [NewSize];
+		_TempArray = new T[NewSize];
 
 		for (int i = 0; i < _Size; i++)
 		{
@@ -96,7 +96,7 @@ public:
 
 	void Reverse()
 	{
-		_TempArray = new T [_Size];
+		_TempArray = new T[_Size];
 		int Count = 0;
 		for (int i = _Size - 1; i >= 0; i--)
 		{
@@ -131,7 +131,7 @@ public:
 
 		for (int i = 0; i < Index; i++)
 		{
-		  _TempArray[i] = OriginalArray[i];
+			_TempArray[i] = OriginalArray[i];
 		}
 
 		for (int i = Index + 1; i < _Size + 1; i++)
@@ -167,7 +167,7 @@ public:
 
 	bool DeleteItem(T value)
 	{
-		int Index= Find(value);
+		int Index = Find(value);
 		if (Index == -1)
 			return false;
 
@@ -181,22 +181,22 @@ public:
 			return false;
 
 		_Size++;
-		_TempArray =  new T [_Size];
+		_TempArray = new T[_Size];
 
 
 		for (int i = 0; i < Index; i++)
 		{
-	    	_TempArray[i] = OriginalArray[i];
+			_TempArray[i] = OriginalArray[i];
 		}
 
 		_TempArray[Index] = Value;
 
-		for (int i = Index; i < _Size-1; i++)
+		for (int i = Index; i < _Size - 1; i++)
 		{
 			_TempArray[i + 1] = OriginalArray[i];
 		}
 
-		delete [] OriginalArray;
+		delete[] OriginalArray;
 		OriginalArray = _TempArray;
 		return true;
 	}
@@ -213,7 +213,7 @@ public:
 
 		if (_IsIndexInRange(Index + 1))
 			return InsertAt(Index + 1, Value);
-		
+
 
 		_Size++;
 		_TempArray = new T[_Size];
@@ -234,7 +234,7 @@ public:
 		return true;
 	}
 
-	bool InsertAtBegining(T Value)
+	bool InsertAtBeginning(T Value)
 	{
 		if (IsEmpty())
 		{
@@ -242,7 +242,7 @@ public:
 			return true;
 		}
 
-	    return InsertAt(0, Value);
+		return InsertAt(0, Value);
 	}
 
 	bool InsertAtEnd(T Value)
@@ -252,7 +252,7 @@ public:
 			_InsertElementInEmptyArray(Value);
 			return true;
 		}
-		
+
 		return InsertAfter(_Size - 1, Value);
 	}
 
