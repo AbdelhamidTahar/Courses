@@ -150,21 +150,24 @@ public:
 		DeleteItemAt(_Size - 1);
 	}
 
-	int Find(int ItemValue)
+	int Find(T value)
 	{
 		for (int i = 0; i < _Size; i++)
 		{
-			if (OriginalArray[i] == ItemValue)
+			if (OriginalArray[i] == value)
 				return i;
 		}
 		return -1;
 	}
 
-	void DeleteItem(int Itemvalue)
+	bool DeleteItem(T value)
 	{
-		int IndexOfItem = Find(Itemvalue);
-		if (IndexOfItem != -1)
-			DeleteItemAt(IndexOfItem);
+		int Index= Find(value);
+		if (Index == -1)
+			return false;
+
+		DeleteItemAt(Index);
+		return true;
 	}
 
 };
