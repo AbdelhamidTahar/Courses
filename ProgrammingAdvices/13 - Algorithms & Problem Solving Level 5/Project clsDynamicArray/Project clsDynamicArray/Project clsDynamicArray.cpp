@@ -16,15 +16,20 @@ int main()
 
     MyDynamicArray.PrintList();
 
+
+
     cout << endl;
 
-    if (MyDynamicArray.Find(44) != -1)
-        cout << "Yes\n";
+    if (MyDynamicArray.InsertAt(100, 9090))
+    {
+        cout << "insert is done\n";
+        MyDynamicArray.PrintList();
+    }
     else
-        cout << "No\n";
-
-    MyDynamicArray.DeleteItem(50);
-    MyDynamicArray.PrintList();
+    {
+        cout << "insert is't done\n";
+        MyDynamicArray.PrintList();
+    }
 
     system("pause>0");
 

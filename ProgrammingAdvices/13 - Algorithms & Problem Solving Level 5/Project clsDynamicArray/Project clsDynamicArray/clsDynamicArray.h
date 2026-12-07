@@ -170,5 +170,29 @@ public:
 		return true;
 	}
 
+	bool InsertAt(int Index, T Value)
+	{
+		if (!_IsIndexInRange(Index))
+			return false;
+
+		_Size++;
+		_TempArray =  new T [_Size];
+		int Count = 0;
+
+		for (int i = 0; i < _Size; i++)
+		{
+			if (i == Index)
+				_TempArray[i] = Value;
+			else
+			{
+				_TempArray[i] = OriginalArray[Count];
+				Count++;
+			}
+		}
+		delete [] OriginalArray;
+		OriginalArray = _TempArray;
+		return true;
+	}
+
 };
 
