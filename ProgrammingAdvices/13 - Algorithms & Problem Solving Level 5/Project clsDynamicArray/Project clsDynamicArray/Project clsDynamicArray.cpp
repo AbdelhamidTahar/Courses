@@ -20,7 +20,7 @@ int main()
 
     cout << endl;
 
-    if (MyDynamicArray.InsertAt(0, 9090))
+    if (MyDynamicArray.InsertAtEnd( 9090))
     {
         cout << "insert is done\n";
         MyDynamicArray.PrintList();

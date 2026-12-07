@@ -13,6 +13,11 @@ private:
 	{
 		return (Index >= 0 && Index <= _Size - 1);
 	}
+	void _InsertElementInEmptyArray(T Value)
+	{
+		Resize(1);
+		OriginalArray[0] = Value;
+	}
 protected:
 	T* OriginalArray;
 public:
@@ -206,6 +211,10 @@ public:
 		if (!_IsIndexInRange(Index))
 			return false;
 
+		if (_IsIndexInRange(Index + 1))
+			return InsertAt(Index + 1, Value);
+		
+
 		_Size++;
 		_TempArray = new T[_Size];
 
@@ -214,24 +223,36 @@ public:
 			_TempArray[i] = OriginalArray[i];
 		}
 
-		_TempArray[Index +1] = Value;
+		_TempArray[Index + 1] = Value;
 
-		for (int i = Index +1; i < _Size-1; i++)
+		for (int i = Index + 1; i < _Size - 1; i++)
 		{
-			_TempArray[i+1] = OriginalArray[i];
+			_TempArray[i + 1] = OriginalArray[i];
 		}
-		delete []OriginalArray;
+		delete[]OriginalArray;
 		OriginalArray = _TempArray;
 		return true;
 	}
 
 	bool InsertAtBegining(T Value)
 	{
-		return InsertBefore(0, Value);
+		if (IsEmpty())
+		{
+			_InsertElementInEmptyArray(Value);
+			return true;
+		}
+
+	    return InsertAt(0, Value);
 	}
 
 	bool InsertAtEnd(T Value)
 	{
+		if (IsEmpty())
+		{
+			_InsertElementInEmptyArray(Value);
+			return true;
+		}
+		
 		return InsertAfter(_Size - 1, Value);
 	}
 
