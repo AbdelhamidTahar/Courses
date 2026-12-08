@@ -15,6 +15,10 @@ public:
 		_Value = Value;
 		_Undo.push(Value);
 	}
+	~clsMyString()
+	{
+
+	}
 
 	void SetValue(string Value)
 	{
@@ -30,10 +34,11 @@ public:
 
 	void Undo()
 	{
-		_Redo.push(_Undo.Top());
-
-		if (_Undo.Size() > 1);
-		    _Undo.pop();
+		if (_Undo.Size() > 1)
+		{
+			_Redo.push(_Undo.Top());
+			_Undo.pop();
+		}
 
 		_Value = _Undo.Top();
 	}

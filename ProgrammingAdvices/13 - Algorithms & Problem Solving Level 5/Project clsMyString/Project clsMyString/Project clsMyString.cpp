@@ -1,20 +1,70 @@
-// Project clsMyString.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include "clsMyString.h"
+using namespace std;
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	clsMyString S1("Defelt VAlue");
+
+	S1.Value = "1";
+	S1.Value = "2";
+	S1.Value = "3";
+	S1.Value = "4";
+	S1.Value = "5";
+
+	cout << "The Last Value Before Any OP Is: " << S1.Value << endl;
+
+	{
+		cout << "\nUNDO\n";
+		cout << "________________________________________\n";
+		S1.Undo();
+		cout << S1.Value << endl;
+		S1.Undo();
+		cout << S1.Value << endl;
+		S1.Undo();
+		cout << S1.Value << endl;
+		S1.Undo();
+		cout << S1.Value << endl;
+		S1.Undo();
+		cout << S1.Value << endl;
+		S1.Undo();
+		cout << S1.Value << endl;
+		S1.Undo();
+		cout << S1.Value << endl;
+		S1.Undo();
+		cout << S1.Value << endl;
+		S1.Undo();
+		cout << S1.Value << endl;
+		cout << "________________________________________\n";
+	}
+
+	{
+		cout << "\REDO\n";
+		cout << "________________________________________\n";
+		S1.Redo();
+		cout << S1.Value << endl;
+		S1.Redo();
+		cout << S1.Value << endl;
+
+		S1.Value = "HackValue\n";
+
+		S1.Redo();
+		cout << S1.Value << endl;
+		S1.Redo();
+		cout << S1.Value << endl;
+		S1.Redo();
+		cout << S1.Value << endl;
+		S1.Redo();
+		cout << S1.Value << endl;
+		S1.Redo();
+		cout << S1.Value << endl;
+		S1.Redo();
+		cout << S1.Value << endl;
+		S1.Redo();
+		cout << S1.Value << endl;
+		cout << "________________________________________\n";
+	}
+
+
+	return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
