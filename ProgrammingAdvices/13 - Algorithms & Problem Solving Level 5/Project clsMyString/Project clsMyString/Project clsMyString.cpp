@@ -4,7 +4,7 @@ using namespace std;
 
 int main()
 {
-	clsMyString S1("Defelt VAlue");
+	clsMyString S1;
 
 	S1.Value = "1";
 	S1.Value = "2";
@@ -39,7 +39,7 @@ int main()
 	}
 
 	{
-		cout << "\REDO\n";
+		cout << "\nREDO\n";
 		cout << "________________________________________\n";
 		S1.Redo();
 		cout << S1.Value << endl;
