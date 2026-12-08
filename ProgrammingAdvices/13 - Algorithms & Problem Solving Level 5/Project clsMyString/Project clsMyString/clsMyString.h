@@ -12,13 +12,18 @@ private:
 	stack <string> _Undo;
 	stack <string> _Redo;
 	string _Value;
-
+	void _ClearStack(stack <string>& CurrentStack)
+	{
+		while (!CurrentStack.empty())
+			CurrentStack.pop();
+	}
 public:
 
 	void Set(string value)
 	{
 		_Undo.push(_Value);
 		_Value = value;
+		_ClearStack(_Redo);
 	}
 
 	string Get()

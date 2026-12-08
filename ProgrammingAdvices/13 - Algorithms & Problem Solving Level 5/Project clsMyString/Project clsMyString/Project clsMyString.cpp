@@ -41,13 +41,11 @@ int main()
 	{
 		cout << "\nREDO\n";
 		cout << "________________________________________\n";
-		S1.Redo();
 		cout << S1.Value << endl;
 		S1.Redo();
 		cout << S1.Value << endl;
-
-		S1.Value = "HackValue\n";
-
+		S1.Redo();
+		cout << S1.Value << endl;
 		S1.Redo();
 		cout << S1.Value << endl;
 		S1.Redo();
