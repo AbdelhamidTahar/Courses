@@ -1,57 +1,56 @@
 #pragma once
-#include<iostream>
-#include "clsMyStackArr.h"
+
+#include <stack>
+
 using namespace std;
 
 class clsMyString
 {
+
 private:
+
+	stack <string> _Undo;
+	stack <string> _Redo;
 	string _Value;
-	clsMyStackArr <string> _Undo, _Redo;
 
 public:
-	clsMyString(string Value = "")
-	{
-		_Value = Value;
-		_Undo.push(Value);
-	}
-	~clsMyString()
-	{
 
+	void Set(string value)
+	{
+		_Undo.push(_Value);
+		_Value = value;
 	}
 
-	void SetValue(string Value)
-	{
-		_Value = Value;
-		_Undo.push(Value);
-		_Redo.Clear();
-	}
-	string GetValue()
+	string Get()
 	{
 		return _Value;
 	}
-	__declspec(property(put = SetValue, get = GetValue)) string Value;
+
+	__declspec(property(get = Get, put = Set)) string Value;
+
 
 	void Undo()
 	{
-		if (_Undo.Size() > 1)
+
+		if (!_Undo.empty())
 		{
-			_Redo.push(_Undo.Top());
+			_Redo.push(_Value);
+			_Value = _Undo.top();
 			_Undo.pop();
 		}
 
-		_Value = _Undo.Top();
 	}
 
 	void Redo()
 	{
-		if (!_Redo.IsEmpty())
+
+		if (!_Redo.empty())
 		{
-			_Value = _Redo.Top();
-			_Undo.push(_Redo.Top());
+			_Undo.push(_Value);
+			_Value = _Redo.top();
 			_Redo.pop();
 		}
+
+
 	}
-
 };
-
