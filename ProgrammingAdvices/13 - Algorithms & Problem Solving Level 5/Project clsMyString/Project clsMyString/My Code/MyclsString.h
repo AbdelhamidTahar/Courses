@@ -1,30 +1,31 @@
 #pragma once
 #include<iostream>
-#include "clsMyStackArr.h"
+#include <stack>
 using namespace std;
 
 class clsMyString
 {
 private:
 	string _Value;
-	clsMyStackArr <string> _Undo, _Redo;
-
+	stack <string> _Undo;
+	stack <string> _Redo;
+	void _ClearStack(stack <string> &CurrentStack)
+	{
+		while (!CurrentStack.empty())
+			CurrentStack.pop();
+	}
 public:
 	clsMyString(string Value = "")
 	{
 		_Value = Value;
 		_Undo.push(Value);
 	}
-	~clsMyString()
-	{
-
-	}
 
 	void SetValue(string Value)
 	{
 		_Value = Value;
 		_Undo.push(Value);
-		_Redo.Clear();
+		_ClearStack(_Redo);
 	}
 	string GetValue()
 	{
@@ -34,21 +35,21 @@ public:
 
 	void Undo()
 	{
-		if (!_Undo.IsEmpty() )
+		if (!_Undo.empty() )
 		{
-			_Redo.push(_Undo.Top());
+			_Redo.push(_Undo.top());
 			_Undo.pop();
 		}
 
-		_Value = _Undo.Top();
+		_Value = _Undo.top();
 	}
 
 	void Redo()
 	{
-		if (!_Redo.IsEmpty())
+		if (!_Redo.empty())
 		{
-			_Value = _Redo.Top();
-			_Undo.push(_Redo.Top());
+			_Value = _Redo.top();
+			_Undo.push(_Redo.top());
 			_Redo.pop();
 		}
 	}
