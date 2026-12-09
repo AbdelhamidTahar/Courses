@@ -59,18 +59,18 @@ private:
 
 		void Print()
 		{
-			cout << "\n_____________________\n";
+			cout << "\n\t\t\t_____________________\n";
 
 			cout << endl;
-			cout << _Prefix << _NumberOfTicket << endl;
+			cout << "\t\t\t\t" << _Prefix << _NumberOfTicket << endl;
 			cout << endl;
 
-			cout << _DateAndTime << endl;
-			cout << "Wating Clients: " << _WatingClients << endl;
-			cout << "Serve Time In: " << _ServeTimeIn << endl;
+			cout <<"\t\t\t " <<  _DateAndTime << endl;
+			cout << "\t\t\t Wating Clients: " << _WatingClients << endl;
+			cout << "\t\t\t Serve Time In: " << _ServeTimeIn << endl;
 			cout << endl;
-
-			cout << "\n_____________________\n";
+						
+			cout << "\n\t\t\t_____________________\n";
 		}
 
 
@@ -141,13 +141,13 @@ public:
 	}
 	void PrintInfo()
 	{
-		cout << "Queue Info\n";
+		cout << "\t\t\t\tQueue Info\n";
 		cout << endl;
 
-		cout << "Prefix = " << _Prefix << endl;
-		cout << "Total Tickets = " << _TotalTickets << endl;
-		cout << "Served Clients = " << _ServedClients << endl;
-		cout << "Wating Clients = " << _WatingClients << endl;
+		cout << "\t\t\t Prefix = " << _Prefix << endl;
+		cout << "\t\t\t Total Tickets = " << _TotalTickets << endl;
+		cout << "\t\t\t Served Clients = " << _ServedClients << endl;
+		cout << "\t\t\t Wating Clients = " << _WatingClients << endl;
 
 		cout << endl;
 	
@@ -156,18 +156,18 @@ public:
 	{
 
 		queue< clsTicket> TempTickets = _Tickets;
+		cout << "\t\t";
 		while (!TempTickets.empty())
 		{
 			cout << TempTickets.front().Prefix << TempTickets.front().NumberOfTicket << "<---";
 			TempTickets.pop();
 		}
-
 		cout << endl;
 	}
 	void PrintTicketsFromLTR()
 	{
 		queue< clsTicket> TempTickets = _ReversQueue(_Tickets);
-
+		cout << "\t\t";
 		while (!TempTickets.empty())
 		{
 			cout << TempTickets.front().Prefix << TempTickets.front().NumberOfTicket << "<---";
