@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Project clsQueueLine/Project clsQueueLine.vcxproj" />
+  <Project Path="Project clsQueueLine/Project clsQueueLine.vcxproj" Id="47e0e876-e124-408c-9c9e-127785a46933" />
 </Solution>

@@ -83,7 +83,7 @@ private:
 	int _ServeTimeIn ;
 	int _TotalTickets = 0;
 	int _ServedClients = 0;
-	int _WatingClients = 0;
+
 	queue< clsTicket> _Tickets;
 
 	stack< clsTicket> _CopyQueueToStack(queue< clsTicket> OrigianlQueue)
@@ -125,10 +125,9 @@ public:
 
 	void IssueTicket()
 	{
-		clsTicket NewTicket(_Prefix, _TotalTickets, _WatingClients, _ServeTimeIn);
+		clsTicket NewTicket(_Prefix, _TotalTickets, _Tickets.size(), _ServeTimeIn);
 		_Tickets.push(NewTicket);
 		_TotalTickets++;
-		_WatingClients++;
 	}
 	void ServeNextClient()
 	{
@@ -136,7 +135,6 @@ public:
 		{
 			_Tickets.pop();
 			_ServedClients++;
-			_WatingClients--;
 		}
 	}
 	void PrintInfo()
@@ -147,7 +145,7 @@ public:
 		cout << "\t\t\t Prefix = " << _Prefix << endl;
 		cout << "\t\t\t Total Tickets = " << _TotalTickets << endl;
 		cout << "\t\t\t Served Clients = " << _ServedClients << endl;
-		cout << "\t\t\t Wating Clients = " << _WatingClients << endl;
+		cout << "\t\t\t Wating Clients = " << _Tickets.size() << endl;
 
 		cout << endl;
 	
