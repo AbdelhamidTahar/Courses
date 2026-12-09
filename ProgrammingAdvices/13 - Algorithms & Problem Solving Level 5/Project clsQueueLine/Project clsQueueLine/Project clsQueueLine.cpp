@@ -12,6 +12,8 @@ int main()
 
 	TebessaPosta.PrintInfo();
 
+	TebessaPosta.PrintAllTickets();
+
 	TebessaPosta.PrintTicketsFromRTL();
 	TebessaPosta.PrintTicketsFromLTR();
 

@@ -17,15 +17,16 @@ private:
 		int _NumberOfTicket;
 		string _DateAndTime;
 		int _WatingClients;
-		int _ServeTimeIn;
+		int _AverageServeTimeIn;
+
 	public:
-		clsTicket(string Prefix, int NumberOfTickets, const int WatingClients, int ServeTimeIn)
+		clsTicket(string Prefix, int NumberOfTickets, const int WatingClients, int AverageServeTimeIn)
 		{
 			_Prefix = Prefix;
-			_NumberOfTicket = NumberOfTickets + 1;
+			_NumberOfTicket = NumberOfTickets ;
 			_DateAndTime = clsDate::GetSystemDateTimeString();
 			_WatingClients = WatingClients;
-			_ServeTimeIn = WatingClients * ServeTimeIn;
+			_AverageServeTimeIn = AverageServeTimeIn;
 		}
 		string GetPrefix()
 		{
@@ -51,30 +52,33 @@ private:
 		}
 		__declspec(property(get = GetWatingClients))int WatingClients;
 
-		int GetServeTimeIn()
-		{
-			return _ServeTimeIn;
-		}
-		__declspec(property(get = GetServeTimeIn))int ServeTimeIn;
 
 		void Print()
 		{
 			cout << "\n\t\t\t_____________________\n";
 
 			cout << endl;
-			cout << "\t\t\t\t" << _Prefix << _NumberOfTicket << endl;
+			cout << "\t\t\t\t" << FullNumber() << endl;
 			cout << endl;
 
 			cout <<"\t\t\t " <<  _DateAndTime << endl;
 			cout << "\t\t\t Wating Clients: " << _WatingClients << endl;
-			cout << "\t\t\t Serve Time In: " << _ServeTimeIn << endl;
+			cout << "\t\t\t Serve Time In: " << ExpAverageServeTimeIn() <<"Minut(s)."<< endl;
 			cout << endl;
 						
 			cout << "\n\t\t\t_____________________\n";
 		}
 
 
+		int ExpAverageServeTimeIn()
+		{
+			return _AverageServeTimeIn * _WatingClients;
+		}
 
+		string FullNumber()
+		{
+			return _Prefix + to_string(_NumberOfTicket);
+		}
 
 	};
 
@@ -82,7 +86,7 @@ private:
 	string _Prefix;
 	int _ServeTimeIn ;
 	int _TotalTickets = 0;
-	int _ServedClients = 0;
+
 
 	queue< clsTicket> _Tickets;
 
@@ -125,17 +129,26 @@ public:
 
 	void IssueTicket()
 	{
-		clsTicket NewTicket(_Prefix, _TotalTickets, _Tickets.size(), _ServeTimeIn);
-		_Tickets.push(NewTicket);
 		_TotalTickets++;
+		clsTicket NewTicket(_Prefix, _TotalTickets, WatingClients(), _ServeTimeIn);
+		_Tickets.push(NewTicket);
 	}
-	void ServeNextClient()
+	int WatingClients()
+	{
+		return _Tickets.size();
+	}
+	int ServedClient()
+	{
+		return _TotalTickets - _Tickets.size();
+	}
+	bool ServeNextClient()
 	{
 		if (!_Tickets.empty())
 		{
 			_Tickets.pop();
-			_ServedClients++;
+			return true;
 		}
+		return false;
 	}
 	void PrintInfo()
 	{
@@ -144,7 +157,7 @@ public:
 
 		cout << "\t\t\t Prefix = " << _Prefix << endl;
 		cout << "\t\t\t Total Tickets = " << _TotalTickets << endl;
-		cout << "\t\t\t Served Clients = " << _ServedClients << endl;
+		cout << "\t\t\t Served Clients = " << ServedClient() << endl;
 		cout << "\t\t\t Wating Clients = " << _Tickets.size() << endl;
 
 		cout << endl;
@@ -155,6 +168,11 @@ public:
 
 		queue< clsTicket> TempTickets = _Tickets;
 		cout << "\t\t";
+		if(TempTickets.empty())
+		{
+			cout << "Sorry Not Tickets Aalowd Now.";
+			return;
+		}
 		while (!TempTickets.empty())
 		{
 			cout << TempTickets.front().Prefix << TempTickets.front().NumberOfTicket << "<---";
@@ -164,11 +182,16 @@ public:
 	}
 	void PrintTicketsFromLTR()
 	{
-		queue< clsTicket> TempTickets = _ReversQueue(_Tickets);
+		stack< clsTicket> TempTickets = _CopyQueueToStack(_Tickets);
 		cout << "\t\t";
+		if (TempTickets.empty())
+		{
+			cout << "Sorry Not Tickets Aalowd Now.";
+			return;
+		}
 		while (!TempTickets.empty())
 		{
-			cout << TempTickets.front().Prefix << TempTickets.front().NumberOfTicket << "<---";
+			cout << TempTickets.top().Prefix << TempTickets.top().NumberOfTicket << "<---";
 			TempTickets.pop();
 		}
 		cout << endl;
