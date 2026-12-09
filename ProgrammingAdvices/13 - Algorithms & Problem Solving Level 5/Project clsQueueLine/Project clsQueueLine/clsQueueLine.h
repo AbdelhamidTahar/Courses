@@ -20,7 +20,7 @@ private:
 		int _AverageServeTimeIn;
 
 	public:
-		clsTicket(string Prefix, int NumberOfTickets, const int WatingClients, int AverageServeTimeIn)
+		clsTicket(string Prefix, int NumberOfTickets, const int WatingClients, short AverageServeTimeIn)
 		{
 			_Prefix = Prefix;
 			_NumberOfTicket = NumberOfTickets ;
@@ -52,6 +52,15 @@ private:
 		}
 		__declspec(property(get = GetWatingClients))int WatingClients;
 
+		int ExpAverageServeTimeIn()
+		{
+			return _AverageServeTimeIn * _WatingClients;
+		}
+
+		string FullNumber()
+		{
+			return _Prefix + to_string(_NumberOfTicket);
+		}
 
 		void Print()
 		{
@@ -69,22 +78,11 @@ private:
 			cout << "\n\t\t\t_____________________\n";
 		}
 
-
-		int ExpAverageServeTimeIn()
-		{
-			return _AverageServeTimeIn * _WatingClients;
-		}
-
-		string FullNumber()
-		{
-			return _Prefix + to_string(_NumberOfTicket);
-		}
-
 	};
 
 
 	string _Prefix;
-	int _ServeTimeIn ;
+	short _ServeTimeIn ;
 	int _TotalTickets = 0;
 
 
@@ -121,7 +119,7 @@ private:
 
 
 public:
-	clsQueueLine(string Prefix, int ServeTimeIn)
+	clsQueueLine(string Prefix, short ServeTimeIn)
 	{
 		_Prefix = Prefix;
 		_ServeTimeIn = ServeTimeIn;
