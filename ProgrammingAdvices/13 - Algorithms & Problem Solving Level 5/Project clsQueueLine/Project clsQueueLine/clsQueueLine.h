@@ -1,210 +1,232 @@
 #pragma once
-#include<iostream>
-#include <queue>
-#include <stack>
-#include "clsDate.h"
-using namespace std;
 
+#include <iostream>
+#include "clsDate.h"
+#include "queue"
+#include "stack"
+
+using namespace std;
 
 class clsQueueLine
 {
+
 private:
 
-	class clsTicket
-	{
-	private:
-		string _Prefix;
-		int _NumberOfTicket;
-		string _DateAndTime;
-		int _WatingClients;
-		int _AverageServeTimeIn;
+    short _TotalTickets = 0;
+    short _AverageServeTime = 0;
+    string _Prefix = "";
 
-	public:
-		clsTicket(string Prefix, int NumberOfTickets, const int WatingClients, short AverageServeTimeIn)
-		{
-			_Prefix = Prefix;
-			_NumberOfTicket = NumberOfTickets ;
-			_DateAndTime = clsDate::GetSystemDateTimeString();
-			_WatingClients = WatingClients;
-			_AverageServeTimeIn = AverageServeTimeIn;
-		}
-		string GetPrefix()
-		{
-			return _Prefix;
-		}
-		__declspec(property(get = GetPrefix))string Prefix;
+    class clsTicket
+    {
+    private:
 
-		int GetNumberOfTicket()
-		{
-			return _NumberOfTicket;
-		}
-		__declspec(property(get = GetNumberOfTicket))int NumberOfTicket;
+        short _Number = 0;
+        string _Prefix;
+        string _TicketTime;
+        short _WaitingClients = 0;
+        short _AverageServeTime = 0;
+        short _ExpectedServeTime = 0;//Noth Used, We Most Use ExpectedServeTime() FUNC Here.
 
-		string GetDateAndTime()
-		{
-			return _DateAndTime;
-		}
-		__declspec(property(get = GetDateAndTime))string DateAndTime;
+    public:
+        clsTicket(string Prefix, short Number, short WaitingClients, short AverageServeTime)
+        {
 
-		int GetWatingClients()
-		{
-			return _WatingClients;
-		}
-		__declspec(property(get = GetWatingClients))int WatingClients;
+            _Number = Number;
+            _TicketTime = clsDate::GetSystemDateTimeString();
+            _Prefix = Prefix;
+            _WaitingClients = WaitingClients;
+            _AverageServeTime = AverageServeTime;
+        }
 
-		int ExpAverageServeTimeIn()
-		{
-			return _AverageServeTimeIn * _WatingClients;
-		}
+        string Prefix()
+        {
+            return _Prefix;
 
-		string FullNumber()
-		{
-			return _Prefix + to_string(_NumberOfTicket);
-		}
+        }
+        short Number()
+        {
+            return _Number;
+        }
 
-		void Print()
-		{
-			cout << "\n\t\t\t_____________________\n";
+        string FullNumber()
+        {
+            return _Prefix + to_string(_Number);
+        }
 
-			cout << endl;
-			cout << "\t\t\t\t" << FullNumber() << endl;
-			cout << endl;
+        string TicketTime()
+        {
+            return _TicketTime;
+        }
 
-			cout <<"\t\t\t " <<  _DateAndTime << endl;
-			cout << "\t\t\t Wating Clients: " << _WatingClients << endl;
-			cout << "\t\t\t Serve Time In: " << ExpAverageServeTimeIn() <<"Minut(s)."<< endl;
-			cout << endl;
-						
-			cout << "\n\t\t\t_____________________\n";
-		}
+        short WaitingClients()
+        {
+            return _WaitingClients;
+        }
 
-	};
+        short ExpectedServeTime()
+        {
+            return _AverageServeTime * _WaitingClients;
+        }
+
+        void Print()
+        {
+            cout << "\n\t\t\t  _______________________\n";
+            cout << "\n\t\t\t\t    " << FullNumber();
+            cout << "\n\n\t\t\t    " << _TicketTime;
+            cout << "\n\t\t\t    Wating Clients = " << _WaitingClients;
+            cout << "\n\t\t\t      Serve Time In";
+            cout << "\n\t\t\t       " << ExpectedServeTime() << " Minutes.";
+            cout << "\n\t\t\t  _______________________\n";
 
 
-	string _Prefix;
-	short _ServeTimeIn ;
-	int _TotalTickets = 0;
+        }
+    };
 
-
-	queue< clsTicket> _Tickets;
-
-	stack< clsTicket> _CopyQueueToStack(queue< clsTicket> OrigianlQueue)
-	{
-		stack< clsTicket> Values;
-		while (!OrigianlQueue.empty())
-		{
-			Values.push(OrigianlQueue.front());
-			OrigianlQueue.pop();
-		}
-		return Values;
-	}
-
-	queue< clsTicket> _CopyStackToQueue(stack< clsTicket> OrigianlStack)
-	{
-		queue< clsTicket> Values;
-		while (!OrigianlStack.empty())
-		{
-			Values.push(OrigianlStack.top());
-			OrigianlStack.pop();
-		}
-		return Values;
-	}
-
-	queue< clsTicket> _ReversQueue(queue< clsTicket> OrigianlQueue)
-	{
-		stack< clsTicket> OrigianlQueueAsStack = _CopyQueueToStack(OrigianlQueue);
-
-		return _CopyStackToQueue(OrigianlQueueAsStack);
-	}
+    stack< clsTicket> _CopyQueueToStack(queue< clsTicket> OrigianlQueue)
+    {
+        stack< clsTicket> Values;
+        while (!OrigianlQueue.empty())
+        {
+            Values.push(OrigianlQueue.front());
+            OrigianlQueue.pop();
+        }
+        return Values;
+    }
 
 
 public:
-	clsQueueLine(string Prefix, short ServeTimeIn)
-	{
-		_Prefix = Prefix;
-		_ServeTimeIn = ServeTimeIn;
-	}
 
-	void IssueTicket()
-	{
-		_TotalTickets++;
-		clsTicket NewTicket(_Prefix, _TotalTickets, WatingClients(), _ServeTimeIn);
-		_Tickets.push(NewTicket);
-	}
-	int WatingClients()
-	{
-		return _Tickets.size();
-	}
-	int ServedClient()
-	{
-		return _TotalTickets - _Tickets.size();
-	}
-	bool ServeNextClient()
-	{
-		if (!_Tickets.empty())
-		{
-			_Tickets.pop();
-			return true;
-		}
-		return false;
-	}
-	void PrintInfo()
-	{
-		cout << "\t\t\t\tQueue Info\n";
-		cout << endl;
+    queue <clsTicket> QueueLine;
 
-		cout << "\t\t\t Prefix = " << _Prefix << endl;
-		cout << "\t\t\t Total Tickets = " << _TotalTickets << endl;
-		cout << "\t\t\t Served Clients = " << ServedClient() << endl;
-		cout << "\t\t\t Wating Clients = " << _Tickets.size() << endl;
+    clsQueueLine(string Prefix, short AverageServeTime)
+    {
+        _Prefix = Prefix;
+        _TotalTickets = 0;
+        _AverageServeTime = AverageServeTime;
+    }
 
-		cout << endl;
-	
-	}
-	void PrintTicketsFromRTL()
-	{
 
-		queue< clsTicket> TempTickets = _Tickets;
-		cout << "\t\t";
-		if(TempTickets.empty())
-		{
-			cout << "Sorry Not Tickets Aalowd Now.";
-			return;
-		}
-		while (!TempTickets.empty())
-		{
-			cout << TempTickets.front().Prefix << TempTickets.front().NumberOfTicket << "<---";
-			TempTickets.pop();
-		}
-		cout << endl;
-	}
-	void PrintTicketsFromLTR()
-	{
-		stack< clsTicket> TempTickets = _CopyQueueToStack(_Tickets);
-		cout << "\t\t";
-		if (TempTickets.empty())
-		{
-			cout << "Sorry Not Tickets Aalowd Now.";
-			return;
-		}
-		while (!TempTickets.empty())
-		{
-			cout << TempTickets.top().Prefix << TempTickets.top().NumberOfTicket << "<---";
-			TempTickets.pop();
-		}
-		cout << endl;
-	}
-	void PrintAllTickets()
-	{
-		queue < clsTicket>CopyTickets = _Tickets;
 
-		while (!CopyTickets.empty())
-		{
-			CopyTickets.front().Print();
-			CopyTickets.pop();
-		}
-		cout << endl;
-	}
+    void IssueTicket()
+    {
+        _TotalTickets++;
+        clsTicket Ticket(_Prefix, _TotalTickets, WaitingClients(), _AverageServeTime);
+        QueueLine.push(Ticket);
+
+    }
+
+    int WaitingClients()
+    {
+        return QueueLine.size();
+
+    }
+
+
+    string WhoIsNext()
+    {
+        if (QueueLine.empty())
+            return "No Clients Left.";
+        else
+            return QueueLine.front().FullNumber();
+
+    }
+
+    bool ServeNextClient()
+    {
+        if (QueueLine.empty())
+            return false;
+
+
+        QueueLine.pop();
+
+        return true;
+
+    }
+
+    short ServedClients()
+    {
+        return _TotalTickets - WaitingClients();
+    }
+
+    void PrintInfo()
+    {
+        cout << "\n\t\t\t _________________________\n";
+        cout << "\n\t\t\t\tQueue Info";
+        cout << "\n\t\t\t _________________________\n";
+        cout << "\n\t\t\t    Prefix   = " << _Prefix;
+        cout << "\n\t\t\t    Total Tickets   = " << _TotalTickets;
+        cout << "\n\t\t\t    Served Clients  = " << ServedClients();
+        cout << "\n\t\t\t    Wating Clients  = " << WaitingClients(); ;
+        cout << "\n\t\t\t _________________________\n";
+        cout << "\n";
+
+    }
+
+    void PrintTicketsLineRTL()
+    {
+
+        if (QueueLine.empty())
+            cout << "\n\t\tTickets: No Tickets.";
+        else
+            cout << "\n\t\tTickets: ";
+
+        //we copy the queue in order not to lose the original
+        queue <clsTicket> TempQueueLine = QueueLine;
+
+
+        while (!TempQueueLine.empty())
+        {
+            clsTicket Ticket = TempQueueLine.front();
+
+            cout << " " << Ticket.FullNumber() << " <-- ";
+
+            TempQueueLine.pop();
+        }
+
+        cout << "\n";
+
+    }
+
+    void PrintTicketsLineLTR()
+    {
+        if (QueueLine.empty())
+            cout << "\n\t\tTickets: No Tickets.";
+        else
+            cout << "\n\t\tTickets: ";
+
+        stack <clsTicket> TempStackLine = _CopyQueueToStack(QueueLine);
+
+        while (!TempStackLine.empty())
+        {
+            clsTicket Ticket = TempStackLine.top();
+
+            cout << " " << Ticket.FullNumber() << " --> ";
+
+            TempStackLine.pop();
+        }
+        cout << "\n";
+    }
+
+
+    void PrintAllTickets()
+    {
+
+        cout << "\n\n\t\t\t       ---Tickets---";
+
+        if (QueueLine.empty())
+            cout << "\n\n\t\t\t     ---No Tickets---\n";
+
+        //we copy the queue in order not to lose the original
+        queue <clsTicket> TempQueueLine = QueueLine;
+
+
+        while (!TempQueueLine.empty())
+        {
+            TempQueueLine.front().Print();
+            TempQueueLine.pop();
+        }
+
+    }
+
 
 };
-

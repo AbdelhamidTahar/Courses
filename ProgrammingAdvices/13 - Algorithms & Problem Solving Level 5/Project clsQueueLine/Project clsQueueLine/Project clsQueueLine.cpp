@@ -11,11 +11,12 @@ int main()
 	TebessaPosta.IssueTicket();
 	
 	TebessaPosta.PrintInfo();
-
+	
 	TebessaPosta.PrintAllTickets();
 
-	TebessaPosta.PrintTicketsFromRTL();
-	TebessaPosta.PrintTicketsFromLTR();
+
+	TebessaPosta.PrintTicketsLineRTL();
+	TebessaPosta.PrintTicketsLineLTR();
 
 	TebessaPosta.ServeNextClient();
 
