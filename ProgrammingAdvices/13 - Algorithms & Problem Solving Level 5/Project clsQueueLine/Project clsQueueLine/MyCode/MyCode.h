@@ -99,23 +99,7 @@ private:
 		return Values;
 	}
 
-	queue< clsTicket> _CopyStackToQueue(stack< clsTicket> OrigianlStack)
-	{
-		queue< clsTicket> Values;
-		while (!OrigianlStack.empty())
-		{
-			Values.push(OrigianlStack.top());
-			OrigianlStack.pop();
-		}
-		return Values;
-	}
 
-	queue< clsTicket> _ReversQueue(queue< clsTicket> OrigianlQueue)
-	{
-		stack< clsTicket> OrigianlQueueAsStack = _CopyQueueToStack(OrigianlQueue);
-
-		return _CopyStackToQueue(OrigianlQueueAsStack);
-	}
 
 
 public:
