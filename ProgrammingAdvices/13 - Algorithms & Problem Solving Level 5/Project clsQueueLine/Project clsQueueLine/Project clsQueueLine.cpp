@@ -9,7 +9,7 @@ int main()
 	TebessaPosta.IssueTicket();
 	TebessaPosta.IssueTicket();
 	TebessaPosta.IssueTicket();
-
+	
 	TebessaPosta.PrintInfo();
 
 	TebessaPosta.PrintAllTickets();
