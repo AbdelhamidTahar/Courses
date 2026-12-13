@@ -1,7 +1,14 @@
 ﻿using System;
-using System.Collections.Specialized;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
-class Adress
+interface IMyInterface
+{
+     void Print();
+}
+
+
+class clsAddrees: IMyInterface
 {
     // Data Members.
     string _Country;
@@ -50,7 +57,7 @@ class Adress
     }
 
     //Constranger.
-   public Adress(string country, string City, string PostalCode,
+   public clsAddrees(string country, string City, string PostalCode,
         string Region, string State, string Street, string NumberOfHome)
     {
         _Country = country;
@@ -62,7 +69,12 @@ class Adress
         _NumberOfHome = NumberOfHome;
     }
 
-    public static void PrintAdressCard(Adress card)
+    public void Dispose()
+    {
+
+    }
+
+    public static void PrintAddressCard(clsAddrees card)
     {
         Console.WriteLine("============================================");
         Console.WriteLine("\t\t Adrees Card");
@@ -80,16 +92,16 @@ class Adress
 
     }
 
-    public void Print()
+    public virtual void Print()
     {
-        PrintAdressCard(this);
+        PrintAddressCard(this);
     }
 }
 
 
 
 //===================================
- class Person: Adress
+  class clsPerson: clsAddrees
 {
     //Data Members.
     string _FirstName;
@@ -131,7 +143,7 @@ class Adress
         get { return _Email; }
     }
 
-    public Person
+    public clsPerson
         (string firstName, string lastName, short age, bool sex, string phoneNumber, string email,
         string country, string City, string PostalCode,
         string Region, string State, string Street, string NumberOfHome)
@@ -145,7 +157,11 @@ class Adress
         _Email = email;
     }
 
-    public static void PrintPersonCard(Person card)
+    public void Dispose()
+    {
+
+    }
+    public static void PrintPersonCard(clsPerson card)
     {
         Console.WriteLine("============================================");
         Console.WriteLine("\t\t Person Card");
@@ -170,22 +186,62 @@ class Adress
 
     }
 
-    public void Print()
+    public override void Print()
     {
         PrintPersonCard(this);
     }
+    public struct test
+    {
+        public test(int y)
+        {
+            x = y;
+        }
+        public readonly int x;
+    }
+
 }
 
 namespace Mian
 {
     internal class Program
     {
+        public enum Days
+        {
+            Sunday,
+            Monday,
+            Tuesday,
+            Wednesday,
+            Thursday,
+            Friday,
+            Saturday
+        }
+
+
         static void Main()
         {
-            Person P1 = new Person
+
+            clsPerson.test s1 = new clsPerson.test(99);
+
+
+            clsPerson P1 = new clsPerson
                 ("ABDELHAMID", "TAHAR", 24, true, "+213555174615", "taharabdalhamid12@gmail.com",
                 "ALGERIA", "TEBESSA", "12000", "5", "A", "Air Port Street", "1244ZPK");
+
             P1.Print();
+
+            clsAddrees Addrees = P1;
+            Addrees.Print();
+
+            clsPerson[] Persones = new clsPerson[100];
+            for (int i = 0; i < 99; i++)
+            {
+                Persones[i] = P1;
+            }
+
+            for (int i = 0; i < 99; i++)
+            {
+                Persones[i].Print();
+            }
         }
     }
 }
