@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Sizes Of Data Taype/Sizes Of Data Taype.vcxproj" />
+</Solution>
