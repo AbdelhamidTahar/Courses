@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Runtime.InteropServices;
 
 interface IMyInterface
@@ -201,6 +202,69 @@ class clsAddrees: IMyInterface
 
 }
 
+class clsEmpleeye:clsPerson
+{
+    private string _Title;
+    private string _Description;
+
+    public string Title
+    {
+        set {  _Title = value; }
+        get { return _Title; }
+    }
+
+    public string Description
+    {
+        set { _Description = value; }
+        get { return _Description; }
+    }
+    public clsEmpleeye(string title, string description,
+        string firstName, string lastName, short age, bool sex, string phoneNumber, string email,
+        string country, string City, string PostalCode,
+        string Region, string State, string Street, string NumberOfHome)
+        :
+        base
+        (firstName,  lastName,  age,  sex,  phoneNumber,  email,
+         country,  City,  PostalCode,
+         Region,  State,  Street,  NumberOfHome)
+    {
+        _Title = title;
+        _Description = description;
+    }
+
+    static public void PrintEmpleeyeCard(clsEmpleeye Empleeye)
+    {
+        Console.WriteLine("============================================");
+        Console.WriteLine("\t\t Empleeye Card");
+        Console.WriteLine("============================================");
+
+        Console.WriteLine("First Name:   " + Empleeye.FirsName);
+        Console.WriteLine("Last name:    " + Empleeye.Lastname);
+        Console.WriteLine("Age:          " + Empleeye.Age);
+        Console.WriteLine("Sex:          " + Empleeye.Sex);
+        Console.WriteLine("Phone Number: " + Empleeye.PhoneNumber);
+        Console.WriteLine("Email:        " + Empleeye.Email);
+                                             
+        Console.WriteLine("Country:      " + Empleeye.Country);
+        Console.WriteLine("City:         " + Empleeye.City);
+        Console.WriteLine("PostalCode:   " + Empleeye.PostalCode);
+        Console.WriteLine("Region:       " + Empleeye.Region);
+        Console.WriteLine("State:        " + Empleeye.State);
+        Console.WriteLine("Street:       " + Empleeye.Street);
+        Console.WriteLine("NumberOfHome: " + Empleeye.NumberOfHome);
+
+        Console.WriteLine("============================================");
+
+
+    }
+
+    public override void Print()
+    {
+        PrintEmpleeyeCard(this);
+    }
+
+}
+
 namespace Mian
 {
     internal class Program
@@ -216,21 +280,20 @@ namespace Mian
             Saturday
         }
 
-
         static void Main()
         {
 
-            clsPerson.test s1 = new clsPerson.test(99);
+            
 
 
-            clsPerson P1 = new clsPerson
-                ("ABDELHAMID", "TAHAR", 24, true, "+213555174615", "taharabdalhamid12@gmail.com",
+            clsEmpleeye P1 = new clsEmpleeye
+                ("CEO", "Manager" ,"ABDELHAMID", "TAHAR", 24, true, "+213555174615", "taharabdalhamid12@gmail.com",
                 "ALGERIA", "TEBESSA", "12000", "5", "A", "Air Port Street", "1244ZPK");
 
             P1.Print();
-
-            clsAddrees Addrees = P1;
-            Addrees.Print();
+             
+            clsPerson Prs = P1;
+            Prs.Print();
 
             clsPerson[] Persones = new clsPerson[100];
             for (int i = 0; i < 99; i++)
@@ -242,6 +305,7 @@ namespace Mian
             {
                 Persones[i].Print();
             }
+
         }
     }
 }
