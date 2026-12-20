@@ -17,32 +17,65 @@ namespace Practis_TextBox_Button_Label_Controls
             InitializeComponent();
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-            label5.Text = textBox1.Text;
-        }
 
-        private void textBox2_TextChanged(object sender, EventArgs e)
+        private bool _IsTextBoxIsEmpty(TextBox CurruntTextBox)
         {
-            label5.Text = textBox2.Text;
+            return (CurruntTextBox.Text.Length == 0);
         }
-
-        private void textBox3_TextChanged(object sender, EventArgs e)
+        private bool _IsAnyTextBoxexIsEmpty(out string MessageError)
         {
-            label5.Text += textBox3.Text;
-        }
+            if (_IsTextBoxIsEmpty(textBox1))
+            {
+                MessageError = "Sorry\n Please Enter Your\n First Name.";
+                return true;
+            }
 
-        private void textBox4_TextChanged(object sender, EventArgs e)
-        {
-            label5.Text += textBox4.Text;
-        }
+            if (_IsTextBoxIsEmpty(textBox2))
+            {
+                MessageError = "Sorry\n Please Enter Your\n Last Name.";
+                return true;
+            }
 
+            if (_IsTextBoxIsEmpty(textBox3))
+            {
+                MessageError = "Sorry\n Please Enter Your\n Age.";
+                return true;
+            }
+
+            if (_IsTextBoxIsEmpty(textBox4))
+            {
+                MessageError = "Sorry\n Please Enter Your\n Sex.";
+                return true;
+            }
+            MessageError = "";
+            return false;
+        }
         private void button1_Click(object sender, EventArgs e)
         {
-            label5.Text = textBox1.Text + ", " + textBox2.Text + ", \n"  + 
+            string MessageError = "";
+
+            if(!_IsAnyTextBoxexIsEmpty(out MessageError))
+            {
+                label7.Text = MessageError;
+                label7.Visible = false;
+                
+
+                label5.Text = textBox1.Text + ", " + textBox2.Text + ", \n" +
                 textBox3.Text + ", " + textBox4.Text + ".";
 
-            label5.Visible = true;       
+                label5.Visible = true;
+            }
+            else
+            {
+                label7.Text = MessageError;
+                label7.Visible = true;
+                label7.ForeColor= Color.Red;
+
+                label5.Text = string.Empty;
+                label5.Visible = false;
+            }
+
+
         }
     }
 }
