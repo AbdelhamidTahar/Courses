@@ -124,16 +124,34 @@ namespace Calculate_Age
         {
             return (DateTime.TryParse(DateAsString, out Date));
         }
+        private void _ShoweLabel(Label CurrentLabel)
+        {
+            CurrentLabel.Visible = true;
+        }
+        private void _ChangeLabelColor(Label CurrentLabel, Color CurrentColor)
+        {
+            CurrentLabel.ForeColor = CurrentColor;
+        }
+        private void _ChangeLabelText(Label CurrentLabel, string CurrentText = "")
+        {
+            CurrentLabel.Text = CurrentText;
+        }
         private void _ShowMessageError(string Message = "")
         {
-            label4.Text = Message;
-            label4.ForeColor = Color.Red;
-            label4.Visible = true;
+            _ChangeLabelText(label4, Message);
+            _ChangeLabelColor(label4, Color.Red);
+            _ShoweLabel(label4);
         }
+        private void _HideLabel(Label CurrentLabel)
+        {
+            CurrentLabel.Visible = false;
+        }
+
         private void _HideMessageError()
         {
-            label4.Text = "";
-            label4.Visible = false;
+            _ChangeLabelText(label4,"");
+            _ChangeLabelColor(label4, Color.Black);
+            _HideLabel(label4);
         }
 
 
@@ -230,14 +248,22 @@ namespace Calculate_Age
             {
                 _HideFullAgeMessage();
                 _ShowMessageError("Sorry InValid Date Try Again");
+                return;
             }
-            else
+            
+            // The date of Bith is Biger Then the now date.
+            if(DateOfBirth > DateTime.Now)
             {
-                _HideMessageError();
-                FullAgeAsString= _GetFullAgeAsString(DateOfBirth);
-                _ShowFullAgeMessage(FullAgeAsString);
-
+                _HideFullAgeMessage();
+                _ShowMessageError("Sorry Your Date Of Birth Is Biger Then The Now Date Try Again.");
+                return;
             }
+
+
+             _HideMessageError();
+             FullAgeAsString= _GetFullAgeAsString(DateOfBirth);
+             _ShowFullAgeMessage(FullAgeAsString);
+
 
         }
     }

@@ -108,7 +108,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(289, 328);
+            this.label4.Location = new System.Drawing.Point(79, 343);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(198, 32);
             this.label4.TabIndex = 7;
