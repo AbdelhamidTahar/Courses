@@ -124,36 +124,15 @@ namespace Calculate_Age
         {
             return (DateTime.TryParse(DateAsString, out Date));
         }
-        private void _ShoweLabel(Label CurrentLabel)
-        {
-            CurrentLabel.Visible = true;
-        }
-        private void _ChangeLabelColor(Label CurrentLabel, Color CurrentColor)
-        {
-            CurrentLabel.ForeColor = CurrentColor;
-        }
-        private void _ChangeLabelText(Label CurrentLabel, string CurrentText = "")
-        {
-            CurrentLabel.Text = CurrentText;
-        }
+
         private void _ShowMessageError(string Message = "")
         {
-            _ChangeLabelText(label4, Message);
-            _ChangeLabelColor(label4, Color.Red);
-            _ShoweLabel(label4);
+            MessageBox.Show(Message,"Error Input",MessageBoxButtons.OK,MessageBoxIcon.Error);
         }
         private void _HideLabel(Label CurrentLabel)
         {
             CurrentLabel.Visible = false;
         }
-
-        private void _HideMessageError()
-        {
-            _ChangeLabelText(label4,"");
-            _ChangeLabelColor(label4, Color.Black);
-            _HideLabel(label4);
-        }
-
 
         bool _IsReachedMaxDate(DateTime Date)
         {
@@ -211,13 +190,13 @@ namespace Calculate_Age
                    FullAge.Days.ToString() + 
                    "Days.";
         }
-        private void _ShowFullAgeMessage(string FullAgeAsString)
+        private void _ShowFullAgeLabel(string FullAgeAsString)
         {
             label5.Text = FullAgeAsString;
             label5.ForeColor = Color.Green;
             label5.Visible = true;
         }
-        private void _HideFullAgeMessage()
+        private void _HideFullAgeLabel()
         {
             label5.Text = "";
             label5.ForeColor = Color.Black;
@@ -246,7 +225,7 @@ namespace Calculate_Age
             //NotValidDate.
             if (!_IsValidDate(DateAsString, out DateOfBirth))
             {
-                _HideFullAgeMessage();
+                _HideFullAgeLabel();
                 _ShowMessageError("Sorry InValid Date Try Again");
                 return;
             }
@@ -254,15 +233,15 @@ namespace Calculate_Age
             // The date of Bith is Biger Then the now date.
             if(DateOfBirth > DateTime.Now)
             {
-                _HideFullAgeMessage();
+                _HideFullAgeLabel();
                 _ShowMessageError("Sorry Your Date Of Birth Is Biger Then The Now Date Try Again.");
                 return;
             }
 
 
-             _HideMessageError();
+
              FullAgeAsString= _GetFullAgeAsString(DateOfBirth);
-             _ShowFullAgeMessage(FullAgeAsString);
+             _ShowFullAgeLabel(FullAgeAsString);
 
 
         }
