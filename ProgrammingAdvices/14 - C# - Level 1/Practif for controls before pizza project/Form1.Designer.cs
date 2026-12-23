@@ -68,7 +68,7 @@
             // 
             this.checkBox1.AutoSize = true;
             this.checkBox1.Image = global::Practif_for_controls_before_pizza_project.Properties.Resources._1770808106999;
-            this.checkBox1.Location = new System.Drawing.Point(1006, 60);
+            this.checkBox1.Location = new System.Drawing.Point(1030, 12);
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(422, 400);
             this.checkBox1.TabIndex = 1;
