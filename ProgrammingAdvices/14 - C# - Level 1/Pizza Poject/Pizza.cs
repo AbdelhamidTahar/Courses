@@ -16,6 +16,7 @@ namespace Pizza_Poject
         {
             InitializeComponent();
             lblTotalPriceContant.Text="$"+ _CalculateTotalPrice().ToString();
+            lblToppingsContant.Text = _GetToppings();
         }
 
         private float _CalculateSizeChoicePrice()
@@ -91,61 +92,62 @@ namespace Pizza_Poject
         private void rdbMeduimChoise_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-
         }
 
         private void rdbLargChoise_CheckedChanged(object sender, EventArgs e)
         {
-            if (rdbLargChoise.Checked)
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-
         }
 
         private void rdbThinCrust_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-
         }
 
         private void rdbThinkCrusts_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-
         }
 
         private void chkExtraCheesChoice_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            lblToppingsContant.Text = _GetToppings();
 
         }
 
         private void chkMushroomsChoice_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            lblToppingsContant.Text = _GetToppings();
 
         }
 
         private void chkTomatoesChoice_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            lblToppingsContant.Text = _GetToppings();
 
         }
 
         private void chkOnionChoice_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            lblToppingsContant.Text = _GetToppings();
 
         }
 
         private void chkOlivesChoice_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            lblToppingsContant.Text = _GetToppings();
 
         }
 
         private void chkGreenPeppersChoice_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            lblToppingsContant.Text = _GetToppings();
 
         }
 
@@ -159,6 +161,57 @@ namespace Pizza_Poject
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
 
+        }
+
+        private string _ConverstListToppingsToString(List<string> lstToppings)
+        {
+            if (lstToppings.Count == 0) 
+                return "No Toppings.";
+
+            string Toppings = "";
+            int Count = lstToppings.Count-1;
+
+            //Last Item Not Selected.
+            for (int i = 0; i < Count; i++)
+            { 
+                Toppings += lstToppings[i] + ", ";
+                if (i == 2)
+                    Toppings += "\n";
+            }
+
+            //Last Item
+            Toppings += lstToppings[Count] + ".";
+
+
+            return Toppings;
+        }
+        private bool IsToppingSelecte(CheckBox chkTopping)
+        {
+            return (chkTopping.Checked);
+        }
+        private string _GetToppings()
+        {
+            List<string> lstToppings = new List<string>();
+
+            if (IsToppingSelecte(chkExtraCheesChoice))
+                lstToppings.Add(chkExtraCheesChoice.Text);
+
+            if (IsToppingSelecte(chkGreenPeppersChoice))
+                lstToppings.Add(chkGreenPeppersChoice.Text);
+
+            if (IsToppingSelecte(chkMushroomsChoice))
+                lstToppings.Add(chkMushroomsChoice.Text);
+
+            if (IsToppingSelecte(chkOlivesChoice))
+                lstToppings.Add(chkOlivesChoice.Text);
+
+            if (IsToppingSelecte(chkOnionChoice))
+                lstToppings.Add(chkOnionChoice.Text);
+
+            if (IsToppingSelecte(chkTomatoesChoice))
+                lstToppings.Add(chkTomatoesChoice.Text);
+
+            return _ConverstListToppingsToString(lstToppings);
         }
     }
 }

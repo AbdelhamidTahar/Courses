@@ -36,26 +36,26 @@
             this.rdbEatOutChoice = new System.Windows.Forms.RadioButton();
             this.rdbEatInChoice = new System.Windows.Forms.RadioButton();
             this.grbToppings = new System.Windows.Forms.GroupBox();
-            this.chkExtraCheesChoice = new System.Windows.Forms.CheckBox();
-            this.chkMushroomsChoice = new System.Windows.Forms.CheckBox();
-            this.chkTomatoesChoice = new System.Windows.Forms.CheckBox();
-            this.chkOnionChoice = new System.Windows.Forms.CheckBox();
-            this.chkOlivesChoice = new System.Windows.Forms.CheckBox();
             this.chkGreenPeppersChoice = new System.Windows.Forms.CheckBox();
+            this.chkOlivesChoice = new System.Windows.Forms.CheckBox();
+            this.chkOnionChoice = new System.Windows.Forms.CheckBox();
+            this.chkTomatoesChoice = new System.Windows.Forms.CheckBox();
+            this.chkMushroomsChoice = new System.Windows.Forms.CheckBox();
+            this.chkExtraCheesChoice = new System.Windows.Forms.CheckBox();
             this.grbOrderSummary = new System.Windows.Forms.GroupBox();
-            this.lblSize = new System.Windows.Forms.Label();
-            this.lblToppings = new System.Windows.Forms.Label();
-            this.lblCrustType = new System.Windows.Forms.Label();
-            this.lblWhereToEat = new System.Windows.Forms.Label();
-            this.lblTotalPrice = new System.Windows.Forms.Label();
-            this.lblTotalPriceContant = new System.Windows.Forms.Label();
-            this.grbSizeChoice = new System.Windows.Forms.GroupBox();
-            this.rdbSmallChoise = new System.Windows.Forms.RadioButton();
-            this.rdbMeduimChoise = new System.Windows.Forms.RadioButton();
-            this.rdbLargChoise = new System.Windows.Forms.RadioButton();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.lblToppingsContant = new System.Windows.Forms.Label();
+            this.lblTotalPriceContant = new System.Windows.Forms.Label();
+            this.lblTotalPrice = new System.Windows.Forms.Label();
+            this.lblWhereToEat = new System.Windows.Forms.Label();
+            this.lblCrustType = new System.Windows.Forms.Label();
+            this.lblToppings = new System.Windows.Forms.Label();
+            this.lblSize = new System.Windows.Forms.Label();
+            this.grbSizeChoice = new System.Windows.Forms.GroupBox();
+            this.rdbLargChoise = new System.Windows.Forms.RadioButton();
+            this.rdbMeduimChoise = new System.Windows.Forms.RadioButton();
+            this.rdbSmallChoise = new System.Windows.Forms.RadioButton();
             this.grbCrustType.SuspendLayout();
             this.grbWhereToEat.SuspendLayout();
             this.grbToppings.SuspendLayout();
@@ -164,53 +164,17 @@
             this.grbToppings.TabStop = false;
             this.grbToppings.Text = "Toppings";
             // 
-            // chkExtraCheesChoice
+            // chkGreenPeppersChoice
             // 
-            this.chkExtraCheesChoice.AutoSize = true;
-            this.chkExtraCheesChoice.Location = new System.Drawing.Point(20, 40);
-            this.chkExtraCheesChoice.Name = "chkExtraCheesChoice";
-            this.chkExtraCheesChoice.Size = new System.Drawing.Size(135, 26);
-            this.chkExtraCheesChoice.TabIndex = 0;
-            this.chkExtraCheesChoice.Tag = "4";
-            this.chkExtraCheesChoice.Text = "Extra Chees";
-            this.chkExtraCheesChoice.UseVisualStyleBackColor = true;
-            this.chkExtraCheesChoice.CheckedChanged += new System.EventHandler(this.chkExtraCheesChoice_CheckedChanged);
-            // 
-            // chkMushroomsChoice
-            // 
-            this.chkMushroomsChoice.AutoSize = true;
-            this.chkMushroomsChoice.Location = new System.Drawing.Point(20, 104);
-            this.chkMushroomsChoice.Name = "chkMushroomsChoice";
-            this.chkMushroomsChoice.Size = new System.Drawing.Size(128, 26);
-            this.chkMushroomsChoice.TabIndex = 1;
-            this.chkMushroomsChoice.Tag = "4";
-            this.chkMushroomsChoice.Text = "Mushrooms";
-            this.chkMushroomsChoice.UseVisualStyleBackColor = true;
-            this.chkMushroomsChoice.CheckedChanged += new System.EventHandler(this.chkMushroomsChoice_CheckedChanged);
-            // 
-            // chkTomatoesChoice
-            // 
-            this.chkTomatoesChoice.AutoSize = true;
-            this.chkTomatoesChoice.Location = new System.Drawing.Point(20, 168);
-            this.chkTomatoesChoice.Name = "chkTomatoesChoice";
-            this.chkTomatoesChoice.Size = new System.Drawing.Size(116, 26);
-            this.chkTomatoesChoice.TabIndex = 2;
-            this.chkTomatoesChoice.Tag = "4";
-            this.chkTomatoesChoice.Text = "Tomatoes";
-            this.chkTomatoesChoice.UseVisualStyleBackColor = true;
-            this.chkTomatoesChoice.CheckedChanged += new System.EventHandler(this.chkTomatoesChoice_CheckedChanged);
-            // 
-            // chkOnionChoice
-            // 
-            this.chkOnionChoice.AutoSize = true;
-            this.chkOnionChoice.Location = new System.Drawing.Point(207, 40);
-            this.chkOnionChoice.Name = "chkOnionChoice";
-            this.chkOnionChoice.Size = new System.Drawing.Size(84, 26);
-            this.chkOnionChoice.TabIndex = 3;
-            this.chkOnionChoice.Tag = "4";
-            this.chkOnionChoice.Text = "Onion";
-            this.chkOnionChoice.UseVisualStyleBackColor = true;
-            this.chkOnionChoice.CheckedChanged += new System.EventHandler(this.chkOnionChoice_CheckedChanged);
+            this.chkGreenPeppersChoice.AutoSize = true;
+            this.chkGreenPeppersChoice.Location = new System.Drawing.Point(207, 168);
+            this.chkGreenPeppersChoice.Name = "chkGreenPeppersChoice";
+            this.chkGreenPeppersChoice.Size = new System.Drawing.Size(158, 26);
+            this.chkGreenPeppersChoice.TabIndex = 5;
+            this.chkGreenPeppersChoice.Tag = "4";
+            this.chkGreenPeppersChoice.Text = "Green Peppers";
+            this.chkGreenPeppersChoice.UseVisualStyleBackColor = true;
+            this.chkGreenPeppersChoice.CheckedChanged += new System.EventHandler(this.chkGreenPeppersChoice_CheckedChanged);
             // 
             // chkOlivesChoice
             // 
@@ -224,85 +188,98 @@
             this.chkOlivesChoice.UseVisualStyleBackColor = true;
             this.chkOlivesChoice.CheckedChanged += new System.EventHandler(this.chkOlivesChoice_CheckedChanged);
             // 
-            // chkGreenPeppersChoice
+            // chkOnionChoice
             // 
-            this.chkGreenPeppersChoice.AutoSize = true;
-            this.chkGreenPeppersChoice.Location = new System.Drawing.Point(207, 168);
-            this.chkGreenPeppersChoice.Name = "chkGreenPeppersChoice";
-            this.chkGreenPeppersChoice.Size = new System.Drawing.Size(158, 26);
-            this.chkGreenPeppersChoice.TabIndex = 5;
-            this.chkGreenPeppersChoice.Tag = "4";
-            this.chkGreenPeppersChoice.Text = "Green Peppers";
-            this.chkGreenPeppersChoice.UseVisualStyleBackColor = true;
-            this.chkGreenPeppersChoice.CheckedChanged += new System.EventHandler(this.chkGreenPeppersChoice_CheckedChanged);
+            this.chkOnionChoice.AutoSize = true;
+            this.chkOnionChoice.Location = new System.Drawing.Point(207, 40);
+            this.chkOnionChoice.Name = "chkOnionChoice";
+            this.chkOnionChoice.Size = new System.Drawing.Size(84, 26);
+            this.chkOnionChoice.TabIndex = 3;
+            this.chkOnionChoice.Tag = "4";
+            this.chkOnionChoice.Text = "Onion";
+            this.chkOnionChoice.UseVisualStyleBackColor = true;
+            this.chkOnionChoice.CheckedChanged += new System.EventHandler(this.chkOnionChoice_CheckedChanged);
+            // 
+            // chkTomatoesChoice
+            // 
+            this.chkTomatoesChoice.AutoSize = true;
+            this.chkTomatoesChoice.Location = new System.Drawing.Point(20, 168);
+            this.chkTomatoesChoice.Name = "chkTomatoesChoice";
+            this.chkTomatoesChoice.Size = new System.Drawing.Size(116, 26);
+            this.chkTomatoesChoice.TabIndex = 2;
+            this.chkTomatoesChoice.Tag = "4";
+            this.chkTomatoesChoice.Text = "Tomatoes";
+            this.chkTomatoesChoice.UseVisualStyleBackColor = true;
+            this.chkTomatoesChoice.CheckedChanged += new System.EventHandler(this.chkTomatoesChoice_CheckedChanged);
+            // 
+            // chkMushroomsChoice
+            // 
+            this.chkMushroomsChoice.AutoSize = true;
+            this.chkMushroomsChoice.Location = new System.Drawing.Point(20, 104);
+            this.chkMushroomsChoice.Name = "chkMushroomsChoice";
+            this.chkMushroomsChoice.Size = new System.Drawing.Size(128, 26);
+            this.chkMushroomsChoice.TabIndex = 1;
+            this.chkMushroomsChoice.Tag = "4";
+            this.chkMushroomsChoice.Text = "Mushrooms";
+            this.chkMushroomsChoice.UseVisualStyleBackColor = true;
+            this.chkMushroomsChoice.CheckedChanged += new System.EventHandler(this.chkMushroomsChoice_CheckedChanged);
+            // 
+            // chkExtraCheesChoice
+            // 
+            this.chkExtraCheesChoice.AutoSize = true;
+            this.chkExtraCheesChoice.Location = new System.Drawing.Point(20, 40);
+            this.chkExtraCheesChoice.Name = "chkExtraCheesChoice";
+            this.chkExtraCheesChoice.Size = new System.Drawing.Size(135, 26);
+            this.chkExtraCheesChoice.TabIndex = 0;
+            this.chkExtraCheesChoice.Tag = "4";
+            this.chkExtraCheesChoice.Text = "Extra Chees";
+            this.chkExtraCheesChoice.UseVisualStyleBackColor = true;
+            this.chkExtraCheesChoice.CheckedChanged += new System.EventHandler(this.chkExtraCheesChoice_CheckedChanged);
             // 
             // grbOrderSummary
             // 
             this.grbOrderSummary.Controls.Add(this.label5);
             this.grbOrderSummary.Controls.Add(this.label4);
-            this.grbOrderSummary.Controls.Add(this.label3);
+            this.grbOrderSummary.Controls.Add(this.lblToppingsContant);
             this.grbOrderSummary.Controls.Add(this.lblTotalPriceContant);
             this.grbOrderSummary.Controls.Add(this.lblTotalPrice);
             this.grbOrderSummary.Controls.Add(this.lblWhereToEat);
             this.grbOrderSummary.Controls.Add(this.lblCrustType);
             this.grbOrderSummary.Controls.Add(this.lblToppings);
             this.grbOrderSummary.Controls.Add(this.lblSize);
-            this.grbOrderSummary.Location = new System.Drawing.Point(837, 110);
+            this.grbOrderSummary.Location = new System.Drawing.Point(802, 105);
             this.grbOrderSummary.Name = "grbOrderSummary";
-            this.grbOrderSummary.Size = new System.Drawing.Size(489, 498);
+            this.grbOrderSummary.Size = new System.Drawing.Size(537, 498);
             this.grbOrderSummary.TabIndex = 8;
             this.grbOrderSummary.TabStop = false;
             this.grbOrderSummary.Text = "Order Summary";
             // 
-            // lblSize
+            // label5
             // 
-            this.lblSize.AutoSize = true;
-            this.lblSize.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSize.Location = new System.Drawing.Point(25, 67);
-            this.lblSize.Name = "lblSize";
-            this.lblSize.Size = new System.Drawing.Size(49, 20);
-            this.lblSize.TabIndex = 0;
-            this.lblSize.Text = "Size:";
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(139, 338);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(52, 20);
+            this.label5.TabIndex = 8;
+            this.label5.Text = "Eat In";
             // 
-            // lblToppings
+            // label4
             // 
-            this.lblToppings.AutoSize = true;
-            this.lblToppings.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblToppings.Location = new System.Drawing.Point(25, 131);
-            this.lblToppings.Name = "lblToppings";
-            this.lblToppings.Size = new System.Drawing.Size(87, 20);
-            this.lblToppings.TabIndex = 1;
-            this.lblToppings.Text = "Toppings:";
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(131, 237);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(81, 20);
+            this.label4.TabIndex = 7;
+            this.label4.Text = "Thin Crust";
             // 
-            // lblCrustType
+            // lblToppingsContant
             // 
-            this.lblCrustType.AutoSize = true;
-            this.lblCrustType.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCrustType.Location = new System.Drawing.Point(25, 237);
-            this.lblCrustType.Name = "lblCrustType";
-            this.lblCrustType.Size = new System.Drawing.Size(100, 20);
-            this.lblCrustType.TabIndex = 2;
-            this.lblCrustType.Text = "Crust Type:";
-            // 
-            // lblWhereToEat
-            // 
-            this.lblWhereToEat.AutoSize = true;
-            this.lblWhereToEat.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblWhereToEat.Location = new System.Drawing.Point(25, 303);
-            this.lblWhereToEat.Name = "lblWhereToEat";
-            this.lblWhereToEat.Size = new System.Drawing.Size(124, 20);
-            this.lblWhereToEat.TabIndex = 3;
-            this.lblWhereToEat.Text = "Where To Eat:";
-            // 
-            // lblTotalPrice
-            // 
-            this.lblTotalPrice.AutoSize = true;
-            this.lblTotalPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalPrice.Location = new System.Drawing.Point(35, 375);
-            this.lblTotalPrice.Name = "lblTotalPrice";
-            this.lblTotalPrice.Size = new System.Drawing.Size(99, 20);
-            this.lblTotalPrice.TabIndex = 4;
-            this.lblTotalPrice.Text = "Total Price:";
+            this.lblToppingsContant.AutoSize = true;
+            this.lblToppingsContant.Location = new System.Drawing.Point(51, 160);
+            this.lblToppingsContant.Name = "lblToppingsContant";
+            this.lblToppingsContant.Size = new System.Drawing.Size(98, 20);
+            this.lblToppingsContant.TabIndex = 6;
+            this.lblToppingsContant.Text = "No Toppings";
             // 
             // lblTotalPriceContant
             // 
@@ -315,6 +292,56 @@
             this.lblTotalPriceContant.TabIndex = 5;
             this.lblTotalPriceContant.Text = "$0";
             // 
+            // lblTotalPrice
+            // 
+            this.lblTotalPrice.AutoSize = true;
+            this.lblTotalPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalPrice.Location = new System.Drawing.Point(35, 375);
+            this.lblTotalPrice.Name = "lblTotalPrice";
+            this.lblTotalPrice.Size = new System.Drawing.Size(99, 20);
+            this.lblTotalPrice.TabIndex = 4;
+            this.lblTotalPrice.Text = "Total Price:";
+            // 
+            // lblWhereToEat
+            // 
+            this.lblWhereToEat.AutoSize = true;
+            this.lblWhereToEat.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblWhereToEat.Location = new System.Drawing.Point(25, 303);
+            this.lblWhereToEat.Name = "lblWhereToEat";
+            this.lblWhereToEat.Size = new System.Drawing.Size(124, 20);
+            this.lblWhereToEat.TabIndex = 3;
+            this.lblWhereToEat.Text = "Where To Eat:";
+            // 
+            // lblCrustType
+            // 
+            this.lblCrustType.AutoSize = true;
+            this.lblCrustType.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCrustType.Location = new System.Drawing.Point(25, 237);
+            this.lblCrustType.Name = "lblCrustType";
+            this.lblCrustType.Size = new System.Drawing.Size(100, 20);
+            this.lblCrustType.TabIndex = 2;
+            this.lblCrustType.Text = "Crust Type:";
+            // 
+            // lblToppings
+            // 
+            this.lblToppings.AutoSize = true;
+            this.lblToppings.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblToppings.Location = new System.Drawing.Point(25, 131);
+            this.lblToppings.Name = "lblToppings";
+            this.lblToppings.Size = new System.Drawing.Size(87, 20);
+            this.lblToppings.TabIndex = 1;
+            this.lblToppings.Text = "Toppings:";
+            // 
+            // lblSize
+            // 
+            this.lblSize.AutoSize = true;
+            this.lblSize.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSize.Location = new System.Drawing.Point(25, 67);
+            this.lblSize.Name = "lblSize";
+            this.lblSize.Size = new System.Drawing.Size(49, 20);
+            this.lblSize.TabIndex = 0;
+            this.lblSize.Text = "Size:";
+            // 
             // grbSizeChoice
             // 
             this.grbSizeChoice.Controls.Add(this.rdbLargChoise);
@@ -326,30 +353,6 @@
             this.grbSizeChoice.TabIndex = 9;
             this.grbSizeChoice.TabStop = false;
             this.grbSizeChoice.Text = "Size";
-            // 
-            // rdbSmallChoise
-            // 
-            this.rdbSmallChoise.AutoSize = true;
-            this.rdbSmallChoise.Location = new System.Drawing.Point(23, 50);
-            this.rdbSmallChoise.Name = "rdbSmallChoise";
-            this.rdbSmallChoise.Size = new System.Drawing.Size(73, 24);
-            this.rdbSmallChoise.TabIndex = 0;
-            this.rdbSmallChoise.Tag = "5";
-            this.rdbSmallChoise.Text = "Small";
-            this.rdbSmallChoise.UseVisualStyleBackColor = true;
-            this.rdbSmallChoise.CheckedChanged += new System.EventHandler(this.rdbSmallChoise_CheckedChanged);
-            // 
-            // rdbMeduimChoise
-            // 
-            this.rdbMeduimChoise.AutoSize = true;
-            this.rdbMeduimChoise.Location = new System.Drawing.Point(23, 115);
-            this.rdbMeduimChoise.Name = "rdbMeduimChoise";
-            this.rdbMeduimChoise.Size = new System.Drawing.Size(90, 24);
-            this.rdbMeduimChoise.TabIndex = 1;
-            this.rdbMeduimChoise.Tag = "10";
-            this.rdbMeduimChoise.Text = "Meduim";
-            this.rdbMeduimChoise.UseVisualStyleBackColor = true;
-            this.rdbMeduimChoise.CheckedChanged += new System.EventHandler(this.rdbMeduimChoise_CheckedChanged);
             // 
             // rdbLargChoise
             // 
@@ -365,32 +368,29 @@
             this.rdbLargChoise.UseVisualStyleBackColor = true;
             this.rdbLargChoise.CheckedChanged += new System.EventHandler(this.rdbLargChoise_CheckedChanged);
             // 
-            // label3
+            // rdbMeduimChoise
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(109, 170);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(98, 20);
-            this.label3.TabIndex = 6;
-            this.label3.Text = "No Toppings";
+            this.rdbMeduimChoise.AutoSize = true;
+            this.rdbMeduimChoise.Location = new System.Drawing.Point(23, 115);
+            this.rdbMeduimChoise.Name = "rdbMeduimChoise";
+            this.rdbMeduimChoise.Size = new System.Drawing.Size(90, 24);
+            this.rdbMeduimChoise.TabIndex = 1;
+            this.rdbMeduimChoise.Tag = "10";
+            this.rdbMeduimChoise.Text = "Meduim";
+            this.rdbMeduimChoise.UseVisualStyleBackColor = true;
+            this.rdbMeduimChoise.CheckedChanged += new System.EventHandler(this.rdbMeduimChoise_CheckedChanged);
             // 
-            // label4
+            // rdbSmallChoise
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(131, 237);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(81, 20);
-            this.label4.TabIndex = 7;
-            this.label4.Text = "Thin Crust";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(139, 338);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(52, 20);
-            this.label5.TabIndex = 8;
-            this.label5.Text = "Eat In";
+            this.rdbSmallChoise.AutoSize = true;
+            this.rdbSmallChoise.Location = new System.Drawing.Point(23, 50);
+            this.rdbSmallChoise.Name = "rdbSmallChoise";
+            this.rdbSmallChoise.Size = new System.Drawing.Size(73, 24);
+            this.rdbSmallChoise.TabIndex = 0;
+            this.rdbSmallChoise.Tag = "5";
+            this.rdbSmallChoise.Text = "Small";
+            this.rdbSmallChoise.UseVisualStyleBackColor = true;
+            this.rdbSmallChoise.CheckedChanged += new System.EventHandler(this.rdbSmallChoise_CheckedChanged);
             // 
             // Pizza
             // 
@@ -447,7 +447,7 @@
         private System.Windows.Forms.RadioButton rdbLargChoise;
         private System.Windows.Forms.RadioButton rdbMeduimChoise;
         private System.Windows.Forms.RadioButton rdbSmallChoise;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblToppingsContant;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
     }
