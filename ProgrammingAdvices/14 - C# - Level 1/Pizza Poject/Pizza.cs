@@ -87,16 +87,19 @@ namespace Pizza_Poject
         private void rdbSmallChoise_CheckedChanged(object sender, EventArgs e)
         {
             lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            lblSizeContant.Text = rdbSmallChoise.Text;
         }
 
         private void rdbMeduimChoise_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            lblSizeContant.Text = rdbMeduimChoise.Text;
         }
 
         private void rdbLargChoise_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            lblSizeContant.Text = rdbLargChoise.Text;
         }
 
         private void rdbThinCrust_CheckedChanged(object sender, EventArgs e)
@@ -154,13 +157,11 @@ namespace Pizza_Poject
         private void rdbEatInChoice_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-
         }
 
         private void rdbEatOutChoice_CheckedChanged(object sender, EventArgs e)
         {
                 lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-
         }
 
         private string _ConverstListToppingsToString(List<string> lstToppings)
@@ -212,6 +213,150 @@ namespace Pizza_Poject
                 lstToppings.Add(chkTomatoesChoice.Text);
 
             return _ConverstListToppingsToString(lstToppings);
+        }
+
+        private void _DesibleControl(Control CurrentControl)
+        {
+            CurrentControl.Enabled = false;
+        }
+
+        private void _DesibleEatChoice()
+        {
+            _DesibleControl(rdbEatInChoice);
+            _DesibleControl(rdbEatOutChoice);
+        }
+
+        private void _DesibleSizePizzaChoice()
+        {
+            _DesibleControl(rdbLargChoise);
+            _DesibleControl(rdbMeduimChoise);
+            _DesibleControl(rdbSmallChoise);
+        }
+        private void _DesibleCrustPizzaChoice()
+        {
+            _DesibleControl(rdbThinCrust);
+            _DesibleControl(rdbThinkCrusts);
+        }
+        private void _DesibleToppingsPizzaChoice()
+        {
+            _DesibleControl(chkExtraCheesChoice);
+            _DesibleControl(chkGreenPeppersChoice);
+            _DesibleControl(chkMushroomsChoice);
+            _DesibleControl(chkOlivesChoice);
+            _DesibleControl(chkOnionChoice);
+            _DesibleControl(chkTomatoesChoice);
+        }
+        private void _DesibledAllChoiceControls()
+        {
+            _DesibleEatChoice();
+            _DesibleSizePizzaChoice();
+            _DesibleCrustPizzaChoice();
+            _DesibleToppingsPizzaChoice();
+        }
+        private void _DesibledAllChoice()
+        {
+            _DesibledAllChoiceControls();
+        }
+
+
+        private void btnOrderPizza_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Confirm Order", "Confirm", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) == DialogResult.OK)
+                if (MessageBox.Show("Order Placed Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information) == DialogResult.OK)
+                    _DesibledAllChoice();
+        }
+
+        private void _ResetSizePizzaChoice()
+        {
+            rdbLargChoise.Checked = true;
+            rdbSmallChoise.Checked = false;
+            rdbMeduimChoise.Checked = false;
+        }
+        private void _ResetCrustPizzaChoice()
+        {
+            rdbThinCrust.Checked = true;
+            rdbThinkCrusts.Checked = false;
+        }
+        private void _ResetEatPizzaPlaceChoice()
+        {
+            rdbEatInChoice.Checked = true;
+            rdbEatOutChoice.Checked = false;
+        }
+        private void _ResetToppingsPizzaChoice()
+        {
+            chkExtraCheesChoice.Checked = false;
+            chkGreenPeppersChoice.Checked = false;
+            chkMushroomsChoice.Checked = false;
+            chkOlivesChoice.Checked = false;
+            chkOnionChoice.Checked = false;
+            chkTomatoesChoice.Checked = false;
+        }
+        private void _ResetAllControls()
+        {
+            _ResetSizePizzaChoice();
+            _ResetCrustPizzaChoice();
+            _ResetEatPizzaPlaceChoice();
+            _ResetToppingsPizzaChoice();
+
+        }
+
+
+        void ResetOrdor()
+        {
+            _ResetAllControls();
+        }
+
+
+
+        private void _EnableControl(Control CurrentControl)
+        {
+            CurrentControl.Enabled = true;
+        }
+
+        private void _EnableEatChoice()
+        {
+            _EnableControl(rdbEatInChoice);
+            _EnableControl(rdbEatOutChoice);
+        }
+
+        private void _EnableSizePizzaChoice()
+        {
+            _EnableControl(rdbLargChoise);
+            _EnableControl(rdbMeduimChoise);
+            _EnableControl(rdbSmallChoise);
+        }
+        private void _EnableCrustPizzaChoice()
+        {
+            _EnableControl(rdbThinCrust);
+            _EnableControl(rdbThinkCrusts);
+        }
+        private void _EnableToppingsPizzaChoice()
+        {
+            _EnableControl(chkExtraCheesChoice);
+            _EnableControl(chkGreenPeppersChoice);
+            _EnableControl(chkMushroomsChoice);
+            _EnableControl(chkOlivesChoice);
+            _EnableControl(chkOnionChoice);
+            _EnableControl(chkTomatoesChoice);
+        }
+        private void _EnableAllChoiceControls()
+        {
+            _EnableEatChoice();
+            _EnableSizePizzaChoice();
+            _EnableCrustPizzaChoice();
+            _EnableToppingsPizzaChoice();
+        }
+        private void _EnabledAllChoice()
+        {
+            _EnableAllChoiceControls();
+        }
+
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            ResetOrdor();
+            lblSizeContant.Text = "Large";
+            _EnabledAllChoice();
         }
     }
 }

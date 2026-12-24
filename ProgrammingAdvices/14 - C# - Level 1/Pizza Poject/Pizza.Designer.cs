@@ -56,6 +56,9 @@
             this.rdbLargChoise = new System.Windows.Forms.RadioButton();
             this.rdbMeduimChoise = new System.Windows.Forms.RadioButton();
             this.rdbSmallChoise = new System.Windows.Forms.RadioButton();
+            this.btnOrderPizza = new System.Windows.Forms.Button();
+            this.btnResetOrder = new System.Windows.Forms.Button();
+            this.lblSizeContant = new System.Windows.Forms.Label();
             this.grbCrustType.SuspendLayout();
             this.grbWhereToEat.SuspendLayout();
             this.grbToppings.SuspendLayout();
@@ -238,6 +241,7 @@
             // 
             // grbOrderSummary
             // 
+            this.grbOrderSummary.Controls.Add(this.lblSizeContant);
             this.grbOrderSummary.Controls.Add(this.label5);
             this.grbOrderSummary.Controls.Add(this.label4);
             this.grbOrderSummary.Controls.Add(this.lblToppingsContant);
@@ -392,11 +396,42 @@
             this.rdbSmallChoise.UseVisualStyleBackColor = true;
             this.rdbSmallChoise.CheckedChanged += new System.EventHandler(this.rdbSmallChoise_CheckedChanged);
             // 
+            // btnOrderPizza
+            // 
+            this.btnOrderPizza.Location = new System.Drawing.Point(387, 559);
+            this.btnOrderPizza.Name = "btnOrderPizza";
+            this.btnOrderPizza.Size = new System.Drawing.Size(109, 44);
+            this.btnOrderPizza.TabIndex = 10;
+            this.btnOrderPizza.Text = "Order Pizza";
+            this.btnOrderPizza.UseVisualStyleBackColor = true;
+            this.btnOrderPizza.Click += new System.EventHandler(this.btnOrderPizza_Click);
+            // 
+            // btnResetOrder
+            // 
+            this.btnResetOrder.Location = new System.Drawing.Point(581, 559);
+            this.btnResetOrder.Name = "btnResetOrder";
+            this.btnResetOrder.Size = new System.Drawing.Size(109, 44);
+            this.btnResetOrder.TabIndex = 11;
+            this.btnResetOrder.Text = "Reset Order";
+            this.btnResetOrder.UseVisualStyleBackColor = true;
+            this.btnResetOrder.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // lblSizeContant
+            // 
+            this.lblSizeContant.AutoSize = true;
+            this.lblSizeContant.Location = new System.Drawing.Point(71, 69);
+            this.lblSizeContant.Name = "lblSizeContant";
+            this.lblSizeContant.Size = new System.Drawing.Size(41, 20);
+            this.lblSizeContant.TabIndex = 9;
+            this.lblSizeContant.Text = "Larg";
+            // 
             // Pizza
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1351, 628);
+            this.Controls.Add(this.btnResetOrder);
+            this.Controls.Add(this.btnOrderPizza);
             this.Controls.Add(this.grbSizeChoice);
             this.Controls.Add(this.grbOrderSummary);
             this.Controls.Add(this.grbToppings);
@@ -450,6 +485,9 @@
         private System.Windows.Forms.Label lblToppingsContant;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Button btnOrderPizza;
+        private System.Windows.Forms.Button btnResetOrder;
+        private System.Windows.Forms.Label lblSizeContant;
     }
 }
 
