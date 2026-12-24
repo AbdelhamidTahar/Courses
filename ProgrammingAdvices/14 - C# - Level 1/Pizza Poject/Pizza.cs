@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Serialization;
 
 namespace Pizza_Poject
 {
@@ -16,20 +17,20 @@ namespace Pizza_Poject
         {
             InitializeComponent();
             lblTotalPriceContant.Text="$"+ _CalculateTotalPrice().ToString();
-            lblToppingsContant.Text = _GetToppings();
+           // lblToppingsContant.Text = _GetToppings();
         }
 
         private float _CalculateSizeChoicePrice()
         {
 
             if (rdbSmallChoise.Checked == true)
-                return float.Parse(rdbSmallChoise.Tag.ToString());
-
+                return Convert.ToSingle(rdbSmallChoise.Tag);
+           
             if (rdbMeduimChoise.Checked == true)
-                return float.Parse(rdbMeduimChoise.Tag.ToString());
+                return Convert.ToSingle(rdbMeduimChoise.Tag);
 
             if (rdbLargChoise.Checked == true)
-                return float.Parse(rdbLargChoise.Tag.ToString());
+                return Convert.ToSingle(rdbLargChoise.Tag);
             
 
             return 0;
@@ -39,10 +40,10 @@ namespace Pizza_Poject
         {
 
             if (rdbThinkCrusts.Checked == true)
-                return float.Parse(rdbThinkCrusts.Tag.ToString());
+                return Convert.ToSingle(rdbThinkCrusts.Tag);
 
             if (rdbThinCrust.Checked == true)
-                return float.Parse(rdbThinCrust.Tag.ToString());
+                return Convert.ToSingle(rdbThinCrust.Tag);
 
 
             return 0;
@@ -53,198 +54,203 @@ namespace Pizza_Poject
             float ToppingsPrice = 0;
 
             if (chkExtraCheesChoice.Checked == true)
-                ToppingsPrice +=float.Parse(chkExtraCheesChoice.Tag.ToString());
+                ToppingsPrice +=Convert.ToSingle(chkExtraCheesChoice.Tag);
 
             if (chkGreenPeppersChoice.Checked == true)
-                ToppingsPrice += float.Parse(chkGreenPeppersChoice.Tag.ToString());
+                ToppingsPrice += Convert.ToSingle(chkGreenPeppersChoice.Tag);
 
             if (chkMushroomsChoice.Checked == true)
-                ToppingsPrice += float.Parse(chkMushroomsChoice.Tag.ToString());
+                ToppingsPrice += Convert.ToSingle(chkMushroomsChoice.Tag);
 
             if (chkOlivesChoice.Checked == true)
-                ToppingsPrice += float.Parse(chkOlivesChoice.Tag.ToString());
+                ToppingsPrice += Convert.ToSingle(chkOlivesChoice.Tag);
 
             if (chkOnionChoice.Checked == true)
-                ToppingsPrice += float.Parse(chkOnionChoice.Tag.ToString());
+                ToppingsPrice += Convert.ToSingle(chkOnionChoice.Tag);
 
             if (chkTomatoesChoice.Checked == true)
-                ToppingsPrice += float.Parse(chkTomatoesChoice.Tag.ToString());
+                ToppingsPrice += Convert.ToSingle(chkTomatoesChoice.Tag);
 
             return ToppingsPrice;
         }
 
         private float _CalculateTotalPrice()
         {
-            float TotalPrice = 0;
-
-            TotalPrice += _CalculateSizeChoicePrice();
-            TotalPrice += _CalculatCrustTypePrice();
-            TotalPrice += _CalculatToppingsPrice();
-
-            return TotalPrice;
+            return _CalculateSizeChoicePrice()+ _CalculatCrustTypePrice()+ _CalculatToppingsPrice();
         }
 
-        private void rdbSmallChoise_CheckedChanged(object sender, EventArgs e)
+        private void UpdateTotalPrice()
         {
             lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-            lblSizeContant.Text = rdbSmallChoise.Text;
+        }
+        private void UpdateSize()
+        {
+            UpdateTotalPrice();
+
+            if(rdbSmallChoise.Checked)
+            {
+                lblSizeContant.Text = "Small";
+                return;
+            }
+
+            if (rdbMeduimChoise.Checked)
+            {
+                lblSizeContant.Text = "Meduim";
+                return;
+            }
+
+            if (rdbLargChoise.Checked)
+            {
+                lblSizeContant.Text = "Larg";
+                return;
+            }
+        }
+        private void rdbSmallChoise_CheckedChanged(object sender, EventArgs e)
+        {
+            UpdateSize();
         }
 
         private void rdbMeduimChoise_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-            lblSizeContant.Text = rdbMeduimChoise.Text;
+            UpdateSize();
         }
 
         private void rdbLargChoise_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-            lblSizeContant.Text = rdbLargChoise.Text;
+            UpdateSize();
         }
 
+        private void UpdateCrust()
+        {
+            UpdateTotalPrice();
+
+            if (rdbThinCrust.Checked)
+            { 
+                lblCrustContant.Text = "Thin Crust";
+                return;
+            }
+
+            if(rdbThinkCrusts.Checked)
+            {
+                lblCrustContant.Text = "Think Crust";
+                return;
+            }
+
+
+        }
         private void rdbThinCrust_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            UpdateCrust();
         }
 
         private void rdbThinkCrusts_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            UpdateCrust();
+        }
+
+        private void UpdateToppings()
+        {
+            UpdateTotalPrice();
+
+            string Toppings = "";
+
+            if (chkExtraCheesChoice.Checked)
+                Toppings += chkExtraCheesChoice.Text;
+
+            if (chkGreenPeppersChoice.Checked)
+                Toppings +=", " + chkGreenPeppersChoice.Text;
+
+            if (chkMushroomsChoice.Checked)
+                Toppings += ", " + chkMushroomsChoice.Text;
+
+            if (chkOlivesChoice.Checked)
+                Toppings += ", " + chkOlivesChoice.Text;
+
+            if (chkOnionChoice.Checked)
+                Toppings += ", " + chkOnionChoice.Text;
+
+            if (chkTomatoesChoice.Checked)
+                Toppings += ", " + chkTomatoesChoice.Text;
+
+            if (Toppings.StartsWith(","))
+                Toppings = Toppings.Substring(1, Toppings.Length - 1);
+            Toppings.Trim();
+
+            if (Toppings == "") 
+                Toppings = "No Topping.";
+
+            lblToppingsContant.Text = Toppings;
         }
 
         private void chkExtraCheesChoice_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-            lblToppingsContant.Text = _GetToppings();
-
+            UpdateToppings();
         }
 
         private void chkMushroomsChoice_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-            lblToppingsContant.Text = _GetToppings();
-
+            UpdateToppings();
         }
 
         private void chkTomatoesChoice_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-            lblToppingsContant.Text = _GetToppings();
-
+            UpdateToppings();
         }
 
         private void chkOnionChoice_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-            lblToppingsContant.Text = _GetToppings();
-
+            UpdateToppings();
         }
 
         private void chkOlivesChoice_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-            lblToppingsContant.Text = _GetToppings();
-
+            UpdateToppings();
         }
 
         private void chkGreenPeppersChoice_CheckedChanged(object sender, EventArgs e)
         {
-            lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
-            lblToppingsContant.Text = _GetToppings();
-
+            UpdateToppings();
         }
 
+        private void UpdateWhereToEat()
+        {
+            UpdateTotalPrice();
+
+            if (rdbEatInChoice.Checked)
+            {lblWhereToEat.Text= rdbEatInChoice.Text;
+                return;
+            }
+
+            if (rdbEatOutChoice.Checked)
+            {
+                lblWhereToEat.Text = rdbEatOutChoice.Text;
+                return;
+            }
+        }
         private void rdbEatInChoice_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            UpdateWhereToEat();
         }
 
         private void rdbEatOutChoice_CheckedChanged(object sender, EventArgs e)
         {
-                lblTotalPriceContant.Text = "$" + _CalculateTotalPrice().ToString();
+            UpdateWhereToEat();
         }
-
-        private string _ConverstListToppingsToString(List<string> lstToppings)
-        {
-            if (lstToppings.Count == 0) 
-                return "No Toppings.";
-
-            string Toppings = "";
-            int Count = lstToppings.Count-1;
-
-            //Last Item Not Selected.
-            for (int i = 0; i < Count; i++)
-            { 
-                Toppings += lstToppings[i] + ", ";
-                if (i == 2)
-                    Toppings += "\n";
-            }
-
-            //Last Item
-            Toppings += lstToppings[Count] + ".";
-
-
-            return Toppings;
-        }
-        private bool IsToppingSelecte(CheckBox chkTopping)
-        {
-            return (chkTopping.Checked);
-        }
-        private string _GetToppings()
-        {
-            List<string> lstToppings = new List<string>();
-
-            if (IsToppingSelecte(chkExtraCheesChoice))
-                lstToppings.Add(chkExtraCheesChoice.Text);
-
-            if (IsToppingSelecte(chkGreenPeppersChoice))
-                lstToppings.Add(chkGreenPeppersChoice.Text);
-
-            if (IsToppingSelecte(chkMushroomsChoice))
-                lstToppings.Add(chkMushroomsChoice.Text);
-
-            if (IsToppingSelecte(chkOlivesChoice))
-                lstToppings.Add(chkOlivesChoice.Text);
-
-            if (IsToppingSelecte(chkOnionChoice))
-                lstToppings.Add(chkOnionChoice.Text);
-
-            if (IsToppingSelecte(chkTomatoesChoice))
-                lstToppings.Add(chkTomatoesChoice.Text);
-
-            return _ConverstListToppingsToString(lstToppings);
-        }
-
-        private void _DesibleControl(Control CurrentControl)
-        {
-            CurrentControl.Enabled = false;
-        }
-
         private void _DesibleEatChoice()
         {
-            _DesibleControl(rdbEatInChoice);
-            _DesibleControl(rdbEatOutChoice);
+            grbWhereToEat.Enabled=false;
         }
-
         private void _DesibleSizePizzaChoice()
         {
-            _DesibleControl(rdbLargChoise);
-            _DesibleControl(rdbMeduimChoise);
-            _DesibleControl(rdbSmallChoise);
+            grbSizeChoice.Enabled=false;
         }
         private void _DesibleCrustPizzaChoice()
         {
-            _DesibleControl(rdbThinCrust);
-            _DesibleControl(rdbThinkCrusts);
+            grbCrustType.Enabled=false;
         }
         private void _DesibleToppingsPizzaChoice()
         {
-            _DesibleControl(chkExtraCheesChoice);
-            _DesibleControl(chkGreenPeppersChoice);
-            _DesibleControl(chkMushroomsChoice);
-            _DesibleControl(chkOlivesChoice);
-            _DesibleControl(chkOnionChoice);
-            _DesibleControl(chkTomatoesChoice);
+            grbToppings.Enabled=false;
         }
         private void _DesibledAllChoiceControls()
         {
@@ -268,22 +274,23 @@ namespace Pizza_Poject
 
         private void _ResetSizePizzaChoice()
         {
+            grbSizeChoice.Enabled = true;
             rdbLargChoise.Checked = true;
-            rdbSmallChoise.Checked = false;
-            rdbMeduimChoise.Checked = false;
         }
         private void _ResetCrustPizzaChoice()
         {
+            grbCrustType.Enabled = true;
             rdbThinCrust.Checked = true;
-            rdbThinkCrusts.Checked = false;
+
         }
         private void _ResetEatPizzaPlaceChoice()
         {
+            grbWhereToEat.Enabled = true;
             rdbEatInChoice.Checked = true;
-            rdbEatOutChoice.Checked = false;
         }
         private void _ResetToppingsPizzaChoice()
         {
+            grbToppings.Enabled = true;
             chkExtraCheesChoice.Checked = false;
             chkGreenPeppersChoice.Checked = false;
             chkMushroomsChoice.Checked = false;
@@ -291,72 +298,30 @@ namespace Pizza_Poject
             chkOnionChoice.Checked = false;
             chkTomatoesChoice.Checked = false;
         }
-        private void _ResetAllControls()
+
+        private void ResetForm()
         {
             _ResetSizePizzaChoice();
             _ResetCrustPizzaChoice();
             _ResetEatPizzaPlaceChoice();
             _ResetToppingsPizzaChoice();
-
         }
 
-
-        void ResetOrdor()
+        void UpdateOrderSummary()
         {
-            _ResetAllControls();
-        }
 
+            UpdateSize();
+            UpdateToppings();
+            UpdateCrust();
+            UpdateWhereToEat();
+            UpdateTotalPrice();
 
-
-        private void _EnableControl(Control CurrentControl)
-        {
-            CurrentControl.Enabled = true;
         }
-
-        private void _EnableEatChoice()
-        {
-            _EnableControl(rdbEatInChoice);
-            _EnableControl(rdbEatOutChoice);
-        }
-
-        private void _EnableSizePizzaChoice()
-        {
-            _EnableControl(rdbLargChoise);
-            _EnableControl(rdbMeduimChoise);
-            _EnableControl(rdbSmallChoise);
-        }
-        private void _EnableCrustPizzaChoice()
-        {
-            _EnableControl(rdbThinCrust);
-            _EnableControl(rdbThinkCrusts);
-        }
-        private void _EnableToppingsPizzaChoice()
-        {
-            _EnableControl(chkExtraCheesChoice);
-            _EnableControl(chkGreenPeppersChoice);
-            _EnableControl(chkMushroomsChoice);
-            _EnableControl(chkOlivesChoice);
-            _EnableControl(chkOnionChoice);
-            _EnableControl(chkTomatoesChoice);
-        }
-        private void _EnableAllChoiceControls()
-        {
-            _EnableEatChoice();
-            _EnableSizePizzaChoice();
-            _EnableCrustPizzaChoice();
-            _EnableToppingsPizzaChoice();
-        }
-        private void _EnabledAllChoice()
-        {
-            _EnableAllChoiceControls();
-        }
-
 
         private void button1_Click(object sender, EventArgs e)
         {
-            ResetOrdor();
-            lblSizeContant.Text = "Large";
-            _EnabledAllChoice();
+            ResetForm();
+
         }
     }
 }

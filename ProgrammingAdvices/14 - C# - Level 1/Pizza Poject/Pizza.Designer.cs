@@ -43,8 +43,9 @@
             this.chkMushroomsChoice = new System.Windows.Forms.CheckBox();
             this.chkExtraCheesChoice = new System.Windows.Forms.CheckBox();
             this.grbOrderSummary = new System.Windows.Forms.GroupBox();
+            this.lblSizeContant = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
+            this.lblCrustContant = new System.Windows.Forms.Label();
             this.lblToppingsContant = new System.Windows.Forms.Label();
             this.lblTotalPriceContant = new System.Windows.Forms.Label();
             this.lblTotalPrice = new System.Windows.Forms.Label();
@@ -57,8 +58,7 @@
             this.rdbMeduimChoise = new System.Windows.Forms.RadioButton();
             this.rdbSmallChoise = new System.Windows.Forms.RadioButton();
             this.btnOrderPizza = new System.Windows.Forms.Button();
-            this.btnResetOrder = new System.Windows.Forms.Button();
-            this.lblSizeContant = new System.Windows.Forms.Label();
+            this.btnResetForm = new System.Windows.Forms.Button();
             this.grbCrustType.SuspendLayout();
             this.grbWhereToEat.SuspendLayout();
             this.grbToppings.SuspendLayout();
@@ -243,7 +243,7 @@
             // 
             this.grbOrderSummary.Controls.Add(this.lblSizeContant);
             this.grbOrderSummary.Controls.Add(this.label5);
-            this.grbOrderSummary.Controls.Add(this.label4);
+            this.grbOrderSummary.Controls.Add(this.lblCrustContant);
             this.grbOrderSummary.Controls.Add(this.lblToppingsContant);
             this.grbOrderSummary.Controls.Add(this.lblTotalPriceContant);
             this.grbOrderSummary.Controls.Add(this.lblTotalPrice);
@@ -253,10 +253,19 @@
             this.grbOrderSummary.Controls.Add(this.lblSize);
             this.grbOrderSummary.Location = new System.Drawing.Point(802, 105);
             this.grbOrderSummary.Name = "grbOrderSummary";
-            this.grbOrderSummary.Size = new System.Drawing.Size(537, 498);
+            this.grbOrderSummary.Size = new System.Drawing.Size(695, 498);
             this.grbOrderSummary.TabIndex = 8;
             this.grbOrderSummary.TabStop = false;
             this.grbOrderSummary.Text = "Order Summary";
+            // 
+            // lblSizeContant
+            // 
+            this.lblSizeContant.AutoSize = true;
+            this.lblSizeContant.Location = new System.Drawing.Point(71, 69);
+            this.lblSizeContant.Name = "lblSizeContant";
+            this.lblSizeContant.Size = new System.Drawing.Size(41, 20);
+            this.lblSizeContant.TabIndex = 9;
+            this.lblSizeContant.Text = "Larg";
             // 
             // label5
             // 
@@ -267,14 +276,14 @@
             this.label5.TabIndex = 8;
             this.label5.Text = "Eat In";
             // 
-            // label4
+            // lblCrustContant
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(131, 237);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(81, 20);
-            this.label4.TabIndex = 7;
-            this.label4.Text = "Thin Crust";
+            this.lblCrustContant.AutoSize = true;
+            this.lblCrustContant.Location = new System.Drawing.Point(131, 237);
+            this.lblCrustContant.Name = "lblCrustContant";
+            this.lblCrustContant.Size = new System.Drawing.Size(81, 20);
+            this.lblCrustContant.TabIndex = 7;
+            this.lblCrustContant.Text = "Thin Crust";
             // 
             // lblToppingsContant
             // 
@@ -406,31 +415,22 @@
             this.btnOrderPizza.UseVisualStyleBackColor = true;
             this.btnOrderPizza.Click += new System.EventHandler(this.btnOrderPizza_Click);
             // 
-            // btnResetOrder
+            // btnResetForm
             // 
-            this.btnResetOrder.Location = new System.Drawing.Point(581, 559);
-            this.btnResetOrder.Name = "btnResetOrder";
-            this.btnResetOrder.Size = new System.Drawing.Size(109, 44);
-            this.btnResetOrder.TabIndex = 11;
-            this.btnResetOrder.Text = "Reset Order";
-            this.btnResetOrder.UseVisualStyleBackColor = true;
-            this.btnResetOrder.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // lblSizeContant
-            // 
-            this.lblSizeContant.AutoSize = true;
-            this.lblSizeContant.Location = new System.Drawing.Point(71, 69);
-            this.lblSizeContant.Name = "lblSizeContant";
-            this.lblSizeContant.Size = new System.Drawing.Size(41, 20);
-            this.lblSizeContant.TabIndex = 9;
-            this.lblSizeContant.Text = "Larg";
+            this.btnResetForm.Location = new System.Drawing.Point(581, 559);
+            this.btnResetForm.Name = "btnResetForm";
+            this.btnResetForm.Size = new System.Drawing.Size(109, 44);
+            this.btnResetForm.TabIndex = 11;
+            this.btnResetForm.Text = "Reset Form";
+            this.btnResetForm.UseVisualStyleBackColor = true;
+            this.btnResetForm.Click += new System.EventHandler(this.button1_Click);
             // 
             // Pizza
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1351, 628);
-            this.Controls.Add(this.btnResetOrder);
+            this.ClientSize = new System.Drawing.Size(1691, 635);
+            this.Controls.Add(this.btnResetForm);
             this.Controls.Add(this.btnOrderPizza);
             this.Controls.Add(this.grbSizeChoice);
             this.Controls.Add(this.grbOrderSummary);
@@ -483,10 +483,10 @@
         private System.Windows.Forms.RadioButton rdbMeduimChoise;
         private System.Windows.Forms.RadioButton rdbSmallChoise;
         private System.Windows.Forms.Label lblToppingsContant;
-        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label lblCrustContant;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Button btnOrderPizza;
-        private System.Windows.Forms.Button btnResetOrder;
+        private System.Windows.Forms.Button btnResetForm;
         private System.Windows.Forms.Label lblSizeContant;
     }
 }
