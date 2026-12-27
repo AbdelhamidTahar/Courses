@@ -24,13 +24,13 @@ namespace Art
             Pen MyBlackPen= new Pen(ColorPen);
             MyBlackPen.Width = 25;
 
-            MyBlackPen.DashStyle = System.Drawing.Drawing2D.DashStyle.Solid;
+            MyBlackPen.DashStyle = System.Drawing.Drawing2D.DashStyle.Dash;
 
 
-            MyBlackPen.StartCap = System.Drawing.Drawing2D.LineCap.DiamondAnchor;
-            MyBlackPen.EndCap = System.Drawing.Drawing2D.LineCap.DiamondAnchor;
+            MyBlackPen.StartCap = System.Drawing.Drawing2D.LineCap.ArrowAnchor;
+            MyBlackPen.EndCap = System.Drawing.Drawing2D.LineCap.Round;
 
-
+            //sercal.
             e.Graphics.DrawEllipse(MyBlackPen, 100, 50, 400, 300);
 
             //Seconds.Red
