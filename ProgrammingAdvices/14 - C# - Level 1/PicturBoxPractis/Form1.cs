@@ -17,6 +17,22 @@ namespace PicturBoxPractis
             InitializeComponent();
         }
 
+        private void _UpdateImage()
+        {
+            if (rbBoyImage.Checked)
+                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Boy.png");
+
+            if (ebGirlImage.Checked)
+                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Girl.png");
+
+            if (rbBookImage.Checked)
+                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Book.png");
+
+            if (rbPenImage.Checked)
+                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Pen.png");
+
+        }
+
         private void _ShowImage(PictureBox CurrentPictureBox,string Path)
         {
             CurrentPictureBox.Image = Image.FromFile(@Path);
@@ -28,29 +44,24 @@ namespace PicturBoxPractis
 
         private void rbBoyImage_CheckedChanged(object sender, EventArgs e)
         {
-            if(rbBoyImage.Checked)
-                _ShowImage(pictureBox1,@"C:\Users\HP\Desktop\Images\Images\Boy.png");
+            _UpdateImage();
         }
 
         private void ebGirlImage_CheckedChanged(object sender, EventArgs e)
         {
-            if (ebGirlImage.Checked)
-                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Girl.png");
 
+            _UpdateImage();
         }
 
         private void rbBookImage_CheckedChanged(object sender, EventArgs e)
         {
-            if (rbBookImage.Checked)
-                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Book.png");
 
+            _UpdateImage();
         }
 
         private void rbPenImage_CheckedChanged(object sender, EventArgs e)
         {
-            if (rbPenImage.Checked)
-                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Pen.png");
-
+            _UpdateImage();
         }
     }
 }
