@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace PicturBoxPractis
 {
@@ -31,7 +32,7 @@ namespace PicturBoxPractis
 
             if (rbPenImage.Checked)
                 pictureBox1.Image = Resources.Pen;
-
+            
         }
 
         private void _UpdateImageTitle(object sender)
@@ -39,10 +40,7 @@ namespace PicturBoxPractis
             lblImageName.Text = ((RadioButton)sender).Tag.ToString();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
-           
-        }
+
 
         private void rbBoyImage_CheckedChanged(object sender, EventArgs e)
         {
