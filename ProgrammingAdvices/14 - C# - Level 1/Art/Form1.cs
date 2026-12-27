@@ -29,12 +29,22 @@ namespace Art
 
             MyBlackPen.StartCap = System.Drawing.Drawing2D.LineCap.DiamondAnchor;
             MyBlackPen.EndCap = System.Drawing.Drawing2D.LineCap.DiamondAnchor;
-        
 
 
-            e.Graphics.DrawLine(MyBlackPen, 300, 100, 300, 200);
-            e.Graphics.DrawLine(MyBlackPen, 200, 120, 300, 200);
             e.Graphics.DrawEllipse(MyBlackPen, 100, 50, 400, 300);
+
+            //Seconds.Red
+            MyBlackPen.Color = Color.FromArgb(255, 255, 0, 0);
+            e.Graphics.DrawLine(MyBlackPen, 300, 100, 300, 200);
+
+            // Menuts.Green.
+            MyBlackPen.Color = Color.FromArgb(255, 0, 255, 0);
+            e.Graphics.DrawLine(MyBlackPen, 200, 120, 300, 200);
+
+            //Hours.
+            MyBlackPen.Color = Color.FromArgb(255, 0, 0, 0);
+            e.Graphics.DrawLine(MyBlackPen, 400, 280, 300, 200);
+
 
         }
     }
