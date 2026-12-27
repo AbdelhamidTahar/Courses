@@ -17,35 +17,39 @@ namespace PicturBoxPractis
             InitializeComponent();
         }
 
+        private void _ShowImage(PictureBox CurrentPictureBox,string Path)
+        {
+            CurrentPictureBox.Image = Image.FromFile(@Path);
+        }
         private void Form1_Load(object sender, EventArgs e)
         {
-            pictureBox1.Image = Image.FromFile(@"C:\Users\HP\Desktop\Images\Images\Boy.png");
+            _ShowImage(pictureBox1,@"C:\Users\HP\Desktop\Images\Images\Boy.png");
         }
 
         private void rbBoyImage_CheckedChanged(object sender, EventArgs e)
         {
             if(rbBoyImage.Checked)
-                pictureBox1.Image = Image.FromFile(@"C:\Users\HP\Desktop\Images\Images\Boy.png");
+                _ShowImage(pictureBox1,@"C:\Users\HP\Desktop\Images\Images\Boy.png");
         }
 
         private void ebGirlImage_CheckedChanged(object sender, EventArgs e)
         {
             if (ebGirlImage.Checked)
-                pictureBox1.Image = Image.FromFile(@"C:\Users\HP\Desktop\Images\Images\Girl.png");
+                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Girl.png");
 
         }
 
         private void rbBookImage_CheckedChanged(object sender, EventArgs e)
         {
             if (rbBookImage.Checked)
-                pictureBox1.Image = Image.FromFile(@"C:\Users\HP\Desktop\Images\Images\Book.png");
+                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Book.png");
 
         }
 
         private void rbPenImage_CheckedChanged(object sender, EventArgs e)
         {
             if (rbPenImage.Checked)
-                pictureBox1.Image = Image.FromFile(@"C:\Users\HP\Desktop\Images\Images\Pen.png");
+                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Pen.png");
 
         }
     }
