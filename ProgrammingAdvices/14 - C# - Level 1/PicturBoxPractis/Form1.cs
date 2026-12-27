@@ -22,7 +22,7 @@ namespace PicturBoxPractis
             if (rbBoyImage.Checked)
                 _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Boy.png");
 
-            if (ebGirlImage.Checked)
+            if (rbGirlImage.Checked)
                 _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Girl.png");
 
             if (rbBookImage.Checked)
@@ -33,35 +33,52 @@ namespace PicturBoxPractis
 
         }
 
+        private void _UpdateImageTitle()
+        {
+            if (rbBookImage.Checked)
+                lblImageName.Text = "Book";
+
+            if (rbBoyImage.Checked)
+                lblImageName.Text = "Boy";
+
+            if (rbPenImage.Checked)
+                lblImageName.Text = "Pen";
+
+            if (rbGirlImage.Checked)
+                lblImageName.Text = "Girl";
+        }
         private void _ShowImage(PictureBox CurrentPictureBox,string Path)
         {
             CurrentPictureBox.Image = Image.FromFile(@Path);
         }
         private void Form1_Load(object sender, EventArgs e)
         {
-            _ShowImage(pictureBox1,@"C:\Users\HP\Desktop\Images\Images\Boy.png");
+           
         }
 
         private void rbBoyImage_CheckedChanged(object sender, EventArgs e)
         {
             _UpdateImage();
+            _UpdateImageTitle();
         }
 
         private void ebGirlImage_CheckedChanged(object sender, EventArgs e)
         {
-
             _UpdateImage();
+            _UpdateImageTitle();
+
         }
 
         private void rbBookImage_CheckedChanged(object sender, EventArgs e)
         {
-
             _UpdateImage();
+            _UpdateImageTitle();
         }
 
         private void rbPenImage_CheckedChanged(object sender, EventArgs e)
         {
             _UpdateImage();
+            _UpdateImageTitle();
         }
     }
 }

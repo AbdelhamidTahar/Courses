@@ -30,15 +30,16 @@
         {
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.rbBoyImage = new System.Windows.Forms.RadioButton();
-            this.ebGirlImage = new System.Windows.Forms.RadioButton();
+            this.rbGirlImage = new System.Windows.Forms.RadioButton();
             this.rbBookImage = new System.Windows.Forms.RadioButton();
             this.rbPenImage = new System.Windows.Forms.RadioButton();
+            this.lblImageName = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Location = new System.Drawing.Point(373, 32);
+            this.pictureBox1.Location = new System.Drawing.Point(376, 66);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(538, 353);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -57,17 +58,17 @@
             this.rbBoyImage.UseVisualStyleBackColor = true;
             this.rbBoyImage.CheckedChanged += new System.EventHandler(this.rbBoyImage_CheckedChanged);
             // 
-            // ebGirlImage
+            // rbGirlImage
             // 
-            this.ebGirlImage.AutoSize = true;
-            this.ebGirlImage.Location = new System.Drawing.Point(500, 446);
-            this.ebGirlImage.Name = "ebGirlImage";
-            this.ebGirlImage.Size = new System.Drawing.Size(58, 24);
-            this.ebGirlImage.TabIndex = 2;
-            this.ebGirlImage.TabStop = true;
-            this.ebGirlImage.Text = "Girl";
-            this.ebGirlImage.UseVisualStyleBackColor = true;
-            this.ebGirlImage.CheckedChanged += new System.EventHandler(this.ebGirlImage_CheckedChanged);
+            this.rbGirlImage.AutoSize = true;
+            this.rbGirlImage.Location = new System.Drawing.Point(500, 446);
+            this.rbGirlImage.Name = "rbGirlImage";
+            this.rbGirlImage.Size = new System.Drawing.Size(58, 24);
+            this.rbGirlImage.TabIndex = 2;
+            this.rbGirlImage.TabStop = true;
+            this.rbGirlImage.Text = "Girl";
+            this.rbGirlImage.UseVisualStyleBackColor = true;
+            this.rbGirlImage.CheckedChanged += new System.EventHandler(this.ebGirlImage_CheckedChanged);
             // 
             // rbBookImage
             // 
@@ -93,14 +94,26 @@
             this.rbPenImage.UseVisualStyleBackColor = true;
             this.rbPenImage.CheckedChanged += new System.EventHandler(this.rbPenImage_CheckedChanged);
             // 
+            // lblImageName
+            // 
+            this.lblImageName.AutoSize = true;
+            this.lblImageName.Font = new System.Drawing.Font("OCR A Extended", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblImageName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblImageName.Location = new System.Drawing.Point(557, 9);
+            this.lblImageName.Name = "lblImageName";
+            this.lblImageName.Size = new System.Drawing.Size(143, 41);
+            this.lblImageName.TabIndex = 5;
+            this.lblImageName.Text = "Titel";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1333, 523);
+            this.Controls.Add(this.lblImageName);
             this.Controls.Add(this.rbPenImage);
             this.Controls.Add(this.rbBookImage);
-            this.Controls.Add(this.ebGirlImage);
+            this.Controls.Add(this.rbGirlImage);
             this.Controls.Add(this.rbBoyImage);
             this.Controls.Add(this.pictureBox1);
             this.Name = "Form1";
@@ -116,9 +129,10 @@
 
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.RadioButton rbBoyImage;
-        private System.Windows.Forms.RadioButton ebGirlImage;
+        private System.Windows.Forms.RadioButton rbGirlImage;
         private System.Windows.Forms.RadioButton rbBookImage;
         private System.Windows.Forms.RadioButton rbPenImage;
+        private System.Windows.Forms.Label lblImageName;
     }
 }
 
