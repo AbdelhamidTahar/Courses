@@ -39,6 +39,7 @@
             // 
             // pictureBox1
             // 
+            this.pictureBox1.Image = global::PicturBoxPractis.Properties.Resources.Boy;
             this.pictureBox1.Location = new System.Drawing.Point(376, 66);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(538, 353);
@@ -54,6 +55,7 @@
             this.rbBoyImage.Size = new System.Drawing.Size(61, 24);
             this.rbBoyImage.TabIndex = 1;
             this.rbBoyImage.TabStop = true;
+            this.rbBoyImage.Tag = "Boy";
             this.rbBoyImage.Text = "Boy";
             this.rbBoyImage.UseVisualStyleBackColor = true;
             this.rbBoyImage.CheckedChanged += new System.EventHandler(this.rbBoyImage_CheckedChanged);
@@ -66,6 +68,7 @@
             this.rbGirlImage.Size = new System.Drawing.Size(58, 24);
             this.rbGirlImage.TabIndex = 2;
             this.rbGirlImage.TabStop = true;
+            this.rbGirlImage.Tag = "Girl";
             this.rbGirlImage.Text = "Girl";
             this.rbGirlImage.UseVisualStyleBackColor = true;
             this.rbGirlImage.CheckedChanged += new System.EventHandler(this.ebGirlImage_CheckedChanged);
@@ -78,6 +81,7 @@
             this.rbBookImage.Size = new System.Drawing.Size(71, 24);
             this.rbBookImage.TabIndex = 3;
             this.rbBookImage.TabStop = true;
+            this.rbBookImage.Tag = "Book";
             this.rbBookImage.Text = "Book";
             this.rbBookImage.UseVisualStyleBackColor = true;
             this.rbBookImage.CheckedChanged += new System.EventHandler(this.rbBookImage_CheckedChanged);
@@ -90,6 +94,7 @@
             this.rbPenImage.Size = new System.Drawing.Size(62, 24);
             this.rbPenImage.TabIndex = 4;
             this.rbPenImage.TabStop = true;
+            this.rbPenImage.Tag = "Pen";
             this.rbPenImage.Text = "Pen";
             this.rbPenImage.UseVisualStyleBackColor = true;
             this.rbPenImage.CheckedChanged += new System.EventHandler(this.rbPenImage_CheckedChanged);

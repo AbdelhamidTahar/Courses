@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PicturBoxPractis.Properties;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -20,37 +21,24 @@ namespace PicturBoxPractis
         private void _UpdateImage()
         {
             if (rbBoyImage.Checked)
-                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Boy.png");
+                pictureBox1.Image = Resources.Boy;
 
             if (rbGirlImage.Checked)
-                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Girl.png");
+                pictureBox1.Image = Resources.Girl;
 
             if (rbBookImage.Checked)
-                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Book.png");
+                pictureBox1.Image = Resources.Book;
 
             if (rbPenImage.Checked)
-                _ShowImage(pictureBox1, @"C:\Users\HP\Desktop\Images\Images\Pen.png");
+                pictureBox1.Image = Resources.Pen;
 
         }
 
-        private void _UpdateImageTitle()
+        private void _UpdateImageTitle(object sender)
         {
-            if (rbBookImage.Checked)
-                lblImageName.Text = "Book";
-
-            if (rbBoyImage.Checked)
-                lblImageName.Text = "Boy";
-
-            if (rbPenImage.Checked)
-                lblImageName.Text = "Pen";
-
-            if (rbGirlImage.Checked)
-                lblImageName.Text = "Girl";
+            lblImageName.Text = ((RadioButton)sender).Tag.ToString();
         }
-        private void _ShowImage(PictureBox CurrentPictureBox,string Path)
-        {
-            CurrentPictureBox.Image = Image.FromFile(@Path);
-        }
+
         private void Form1_Load(object sender, EventArgs e)
         {
            
@@ -59,26 +47,34 @@ namespace PicturBoxPractis
         private void rbBoyImage_CheckedChanged(object sender, EventArgs e)
         {
             _UpdateImage();
-            _UpdateImageTitle();
+           // lblImageName.Text=((RadioButton)sender).Tag.ToString();
+
+            _UpdateImageTitle(sender);
         }
 
         private void ebGirlImage_CheckedChanged(object sender, EventArgs e)
         {
             _UpdateImage();
-            _UpdateImageTitle();
+            // lblImageName.Text=((RadioButton)sender).Tag.ToString();
+
+            _UpdateImageTitle(sender);
 
         }
 
         private void rbBookImage_CheckedChanged(object sender, EventArgs e)
         {
             _UpdateImage();
-            _UpdateImageTitle();
+            // lblImageName.Text=((RadioButton)sender).Tag.ToString();
+
+            _UpdateImageTitle(sender);
         }
 
         private void rbPenImage_CheckedChanged(object sender, EventArgs e)
         {
             _UpdateImage();
-            _UpdateImageTitle();
+            // lblImageName.Text=((RadioButton)sender).Tag.ToString();
+
+            _UpdateImageTitle(sender);
         }
     }
 }
