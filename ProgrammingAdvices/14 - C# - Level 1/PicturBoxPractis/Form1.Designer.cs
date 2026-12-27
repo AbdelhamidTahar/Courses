@@ -34,6 +34,8 @@
             this.rbBookImage = new System.Windows.Forms.RadioButton();
             this.rbPenImage = new System.Windows.Forms.RadioButton();
             this.lblImageName = new System.Windows.Forms.Label();
+            this.btnBackImage = new System.Windows.Forms.Button();
+            this.btnNextImage = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -110,11 +112,33 @@
             this.lblImageName.TabIndex = 5;
             this.lblImageName.Text = "Titel";
             // 
+            // btnBackImage
+            // 
+            this.btnBackImage.Location = new System.Drawing.Point(273, 66);
+            this.btnBackImage.Name = "btnBackImage";
+            this.btnBackImage.Size = new System.Drawing.Size(97, 353);
+            this.btnBackImage.TabIndex = 6;
+            this.btnBackImage.Text = "< Back";
+            this.btnBackImage.UseVisualStyleBackColor = true;
+            this.btnBackImage.Click += new System.EventHandler(this.btnBackImage_Click);
+            // 
+            // btnNextImage
+            // 
+            this.btnNextImage.Location = new System.Drawing.Point(919, 66);
+            this.btnNextImage.Name = "btnNextImage";
+            this.btnNextImage.Size = new System.Drawing.Size(96, 353);
+            this.btnNextImage.TabIndex = 7;
+            this.btnNextImage.Text = "Next >";
+            this.btnNextImage.UseVisualStyleBackColor = true;
+            this.btnNextImage.Click += new System.EventHandler(this.btnNextImage_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1333, 523);
+            this.Controls.Add(this.btnNextImage);
+            this.Controls.Add(this.btnBackImage);
             this.Controls.Add(this.lblImageName);
             this.Controls.Add(this.rbPenImage);
             this.Controls.Add(this.rbBookImage);
@@ -137,6 +161,8 @@
         private System.Windows.Forms.RadioButton rbBookImage;
         private System.Windows.Forms.RadioButton rbPenImage;
         private System.Windows.Forms.Label lblImageName;
+        private System.Windows.Forms.Button btnBackImage;
+        private System.Windows.Forms.Button btnNextImage;
     }
 }
 
