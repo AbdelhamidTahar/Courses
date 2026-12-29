@@ -47,7 +47,7 @@ namespace tic_tac_toe
 
         class clslCell
         {
-            bool _IsSelected;
+            bool _IsSelected = false;
             public bool IsSelected { get { return _IsSelected; } set { _IsSelected = value; } }
 
             public bool IsChecked()
@@ -58,7 +58,7 @@ namespace tic_tac_toe
 
             static public bool IsCellAvailable(clslCell CurrentCell)
             {
-                return CurrentCell.IsChecked();
+                return !CurrentCell.IsChecked();
             }
 
             static public byte _GetCellIndex(object sender)
@@ -127,10 +127,9 @@ namespace tic_tac_toe
         }
         private void _UpdateTurnPlayers(clsPlayer Player1, clsPlayer Player2)
         {
-            Player1.IsTurn = !Player1.IsTurn;
-            Player2.IsTurn = !Player2.IsTurn;
+            _UpdateTurnPlayer(Player1);
+            _UpdateTurnPlayer(Player2);
         }
-
         private void _ShowMessage(string Title, string Message, MessageBoxIcon MessageType)
         {
             switch(MessageType)
@@ -147,19 +146,18 @@ namespace tic_tac_toe
                     }
             }
         }
-        private void _UpdateCell(clsPlayer Player1, clsPlayer Player2, object sender)
+        private bool _UpdateCell(clsPlayer Player1, clsPlayer Player2, object sender)
         {
             byte CellIndex = clslCell._GetCellIndex(sender);
 
-            if (! clslCell.IsCellAvailable(Cells[CellIndex]) )
+            if (clslCell.IsCellAvailable(Cells[CellIndex]) )
             {
-                _UpdateImageCell(Player1, Player2, sender);
-                _UpdateTurnPlayers(Player1, Player2);
                 Cells[CellIndex].IsSelected = true;
+                return true;
             }
             else
             {
-                _ShowMessage("Error", "Sorry This Cell Is Checked Already. \n Please Checked Another Cell.", MessageBoxIcon.Error);
+                return false;
             }
 
         }
@@ -167,63 +165,162 @@ namespace tic_tac_toe
         {
             return (Player1.IsTurn == true ? Player1.Name : Player2.Name);
         }
-        private void _UpdatePlayerRoundName()
+        private void _UpdatePlayerRoundName() 
         {
             lblPlayerRoundName.Text= _GetPlayerRoundName();
         }
+        private bool _UpdatelblWinnerName(enGameStatus GameStatus)
+        {
+            if (GameStatus == enGameStatus.Win) 
+            {
+                lblWinnerName.Text = _GetPlayerRoundName();
+                return true;
+            }
 
+            if (GameStatus == enGameStatus.InProgress)
+            {
+                lblWinnerName.Text = "In Progress";
+                return false;
+            }
+
+
+            lblWinnerName.Text = "In Draw";
+            return false;
+
+        }
+        private enGameStatus _UpdateGameStatus()
+        {
+            return _ChekGameStatus();
+
+        }
+        private void _DisabledPictureBox(PictureBox CurrentBox)
+        {
+            CurrentBox.Enabled = false;
+        }
+        private void _DisabledAllPictureBoxs()
+        {
+            _DisabledPictureBox(pictureBox0);
+            _DisabledPictureBox(pictureBox1);
+            _DisabledPictureBox(pictureBox2);
+            _DisabledPictureBox(pictureBox3);
+            _DisabledPictureBox(pictureBox4);
+            _DisabledPictureBox(pictureBox5);
+            _DisabledPictureBox(pictureBox6);
+            _DisabledPictureBox(pictureBox7);
+            _DisabledPictureBox(pictureBox8);
+
+        }
+
+        private void _EnabledPictureBox(PictureBox CurrentBox)
+        {
+            CurrentBox.Enabled = true;
+        }
+        private void _EnabledAllPictureBoxs()
+        {
+            _EnabledPictureBox(pictureBox0);
+            _EnabledPictureBox(pictureBox1);
+            _EnabledPictureBox(pictureBox2);
+            _EnabledPictureBox(pictureBox3);
+            _EnabledPictureBox(pictureBox4);
+            _EnabledPictureBox(pictureBox5);
+            _EnabledPictureBox(pictureBox6);
+            _EnabledPictureBox(pictureBox7);
+            _EnabledPictureBox(pictureBox8);
+        }
+        private void _ChangeCursorToNo()
+        {
+            this.Cursor = Cursors.No;
+        }
+        private void _ChangeCursorToDefult()
+        {
+            this.Cursor = Cursors.Default;
+        }
+
+
+ 
+
+
+        private void _PlayTurn(object sender)
+        {
+            if (_UpdateCell(Player1, Player2, sender))
+            {
+                _UpdateImageCell(Player1, Player2, sender);
+                enGameStatus GameStatus = _UpdateGameStatus();
+
+                if (GameStatus == enGameStatus.InProgress) 
+                {
+                    _UpdateTurnPlayers(Player1, Player2);
+                    _UpdatePlayerRoundName();
+                    return;
+                }
+
+                if (GameStatus == enGameStatus.Win)
+                {
+                    _ChangeCursorToNo();
+                    _SelecteCellsWin();
+                  
+                    _DisabledAllPictureBoxs();
+                    
+                    _ShowMessage("Game Over", "Game Over", MessageBoxIcon.Information);
+                    
+                    return;
+                }
+
+                if (GameStatus == enGameStatus.Draw)
+                {
+                    _ChangeCursorToNo();
+                    _DisabledAllPictureBoxs();
+                    _ShowMessage("Game Over", "Game Over", MessageBoxIcon.Information);
+                   
+                    return;
+                }
+            }
+            else
+                _ShowMessage("Error", "Sorry This Cell Is Checked Already. \n Please Checked Another Cell.", MessageBoxIcon.Error);
+        }
         private void pictureBox1_Click(object sender, EventArgs e)
         {
-            _UpdateCell(Player1, Player2, sender);
-            _UpdatePlayerRoundName();
+            _PlayTurn(sender);
         }
 
         private void pictureBox2_Click(object sender, EventArgs e)
         {
-            _UpdateCell(Player1, Player2, sender);
-            _UpdatePlayerRoundName();
+            _PlayTurn(sender);
         }
 
         private void pictureBox3_Click(object sender, EventArgs e)
         {
-            _UpdateCell(Player1, Player2, sender);
-            _UpdatePlayerRoundName();
+            _PlayTurn(sender);
         }
 
         private void pictureBox6_Click(object sender, EventArgs e)
         {
-            _UpdateCell(Player1, Player2, sender);
-            _UpdatePlayerRoundName();
+            _PlayTurn(sender);
         }
 
         private void pictureBox5_Click(object sender, EventArgs e)
         {
-            _UpdateCell(Player1, Player2, sender);
-            _UpdatePlayerRoundName();
+            _PlayTurn(sender);
         }
 
         private void pictureBox4_Click(object sender, EventArgs e)
         {
-            _UpdateCell(Player1, Player2, sender);
-            _UpdatePlayerRoundName();
+            _PlayTurn(sender);
         }
 
         private void pictureBox9_Click(object sender, EventArgs e)
         {
-            _UpdateCell(Player1, Player2, sender);
-            _UpdatePlayerRoundName();
+            _PlayTurn(sender);
         }
 
         private void pictureBox8_Click(object sender, EventArgs e)
         {
-            _UpdateCell(Player1, Player2, sender);
-            _UpdatePlayerRoundName();
+            _PlayTurn(sender);
         }
 
         private void pictureBox7_Click(object sender, EventArgs e)
         {
-            _UpdateCell(Player1, Player2, sender);
-            _UpdatePlayerRoundName();
+            _PlayTurn(sender);
         }
 
         private void clsfrmHome_Load(object sender, EventArgs e)
@@ -233,20 +330,10 @@ namespace tic_tac_toe
 
         }
 
-        private void _RestartCellIsSelected(clslCell CurrentCell)
+        private void _RestartCell(clslCell CurrentCell)
         {
             CurrentCell.IsSelected = false;
         }
-        private void _RestartCellsIsSelected()
-        {
-            for(byte i =0; i < Cells.Count; i++) 
-                _RestartCellIsSelected(Cells[i]);
-        }
-
-
-
-
-
         private void _RestartPictureBoxeImage(PictureBox CurrentPicturBox)
         {
             CurrentPicturBox.Image = Resources.question_mark_;
@@ -263,10 +350,10 @@ namespace tic_tac_toe
             _RestartPictureBoxeImage(pictureBox7);
             _RestartPictureBoxeImage(pictureBox8);
         }
-
         private void _RestarCells()
         {
-            _RestartCellsIsSelected();
+            for (byte i = 0; i < Cells.Count; i++)
+                _RestartCell(Cells[i]);
         }
         private void _RestartPlayer(clsPlayer CurrentPlayer)
         {
@@ -278,15 +365,183 @@ namespace tic_tac_toe
             _RestartPlayer(Player2);
             Player1.IsTurn = true; 
         }
+        private void _RestartPlayerRoundName()
+        {
+            _UpdatePlayerRoundName();
 
-
-        
+        }
         private void _RestartGame()
         {
-            _RestarCells();
+            _ChangePictureBoxsBackColor();
             _RestartPictureBoxesImages();
+
+            _RestarCells();
             _RestartPlayers();
-            _UpdatePlayerRoundName();
+            _RestartPlayerRoundName();
+
+            _EnabledAllPictureBoxs();
+
+            _ChangeCursorToDefult();
+                
+        }
+
+        enum  enGameStatus { Win = 1, Draw = 2, InProgress = 3};
+        private bool _IsSameImageInPictureBoxes(PictureBox PictureBox1, PictureBox PictureBox2, PictureBox PictureBox3)
+        {
+            if ((PictureBox1.Image == PictureBox2.Image) && (PictureBox2.Image == PictureBox3.Image))
+                return true;
+
+            return false;
+        }
+        private void _SelecteSameImageInPictureBoxes(PictureBox PictureBox1, PictureBox PictureBox2, PictureBox PictureBox3)
+        {
+            PictureBox1.BackColor = Color.Teal;
+            PictureBox2.BackColor = Color.Teal;
+            PictureBox3.BackColor = Color.Teal;
+        }
+        private void _SelecteCellsWin()
+        {
+            if (_IsSameImageInPictureBoxes(pictureBox0, pictureBox1, pictureBox2))
+            {
+                _SelecteSameImageInPictureBoxes(pictureBox0, pictureBox1, pictureBox2);
+                    return;
+            }
+
+            if (_IsSameImageInPictureBoxes(pictureBox3, pictureBox4, pictureBox5))
+            {
+                _SelecteSameImageInPictureBoxes(pictureBox3, pictureBox4, pictureBox5);
+                    return;
+            }
+
+            if (_IsSameImageInPictureBoxes(pictureBox6, pictureBox7, pictureBox8))
+            {
+                _SelecteSameImageInPictureBoxes(pictureBox6, pictureBox7, pictureBox8);
+                    return;
+            }
+
+
+
+            if (_IsSameImageInPictureBoxes(pictureBox0, pictureBox3, pictureBox6))
+            {
+                _SelecteSameImageInPictureBoxes(pictureBox0, pictureBox3, pictureBox6);
+                    return;
+            }
+
+            if (_IsSameImageInPictureBoxes(pictureBox1, pictureBox4, pictureBox7))
+            {
+                _SelecteSameImageInPictureBoxes(pictureBox1, pictureBox4, pictureBox7);
+                    return;
+            }
+
+            if (_IsSameImageInPictureBoxes(pictureBox2, pictureBox5, pictureBox8))
+            {
+                _SelecteSameImageInPictureBoxes(pictureBox2, pictureBox5, pictureBox8);
+                    return;
+            }
+
+
+
+            if (_IsSameImageInPictureBoxes(pictureBox0, pictureBox4, pictureBox8))
+            {
+                _SelecteSameImageInPictureBoxes(pictureBox0, pictureBox4, pictureBox8);
+                    return;
+            }
+
+            if (_IsSameImageInPictureBoxes(pictureBox2, pictureBox4, pictureBox6))
+            {
+                _SelecteSameImageInPictureBoxes(pictureBox2, pictureBox4, pictureBox6);
+                    return;
+            }
+        }
+
+        private void _ChangePictureBoxBackColor(PictureBox CurrentPictureBox,Color BackColor)
+        {
+            CurrentPictureBox.BackColor= BackColor;
+        }
+        private void _ChangePictureBoxsBackColor()
+        {
+            _ChangePictureBoxBackColor(pictureBox0, Color.Black);
+            _ChangePictureBoxBackColor(pictureBox1, Color.Black);
+            _ChangePictureBoxBackColor(pictureBox2, Color.Black);
+            _ChangePictureBoxBackColor(pictureBox3, Color.Black);
+            _ChangePictureBoxBackColor(pictureBox4, Color.Black);
+            _ChangePictureBoxBackColor(pictureBox5, Color.Black);
+            _ChangePictureBoxBackColor(pictureBox6, Color.Black);
+            _ChangePictureBoxBackColor(pictureBox7, Color.Black);
+            _ChangePictureBoxBackColor(pictureBox8, Color.Black);
+        }
+
+
+        private bool _IsSameImageInPictureBoxesVertically()
+        {
+            if (_IsSameImageInPictureBoxes(pictureBox0, pictureBox1, pictureBox2))
+                return true;
+
+            if (_IsSameImageInPictureBoxes(pictureBox3, pictureBox4, pictureBox5))
+                return true;
+
+            if (_IsSameImageInPictureBoxes(pictureBox6, pictureBox7, pictureBox8))
+                return true;
+
+            return false;
+        }
+
+
+        private bool _IsSameImageInPictureBoxesHorizontally()
+        {
+            if (_IsSameImageInPictureBoxes(pictureBox0, pictureBox3, pictureBox6))
+                return true;
+
+            if (_IsSameImageInPictureBoxes(pictureBox1, pictureBox4, pictureBox7))
+                return true;
+
+            if (_IsSameImageInPictureBoxes(pictureBox2, pictureBox5, pictureBox8))
+                return true;
+
+            return false;
+        }
+
+        private bool _IsSameImageInPictureBoxesDiagonally()
+        {
+            if (_IsSameImageInPictureBoxes(pictureBox0, pictureBox4, pictureBox8))
+                return true;
+
+            if (_IsSameImageInPictureBoxes(pictureBox2, pictureBox4, pictureBox6))
+                return true;
+
+
+            return false;
+        }
+
+        private bool _AreAllCellsSelected()
+        {
+
+
+            for (byte i = 0; i < Cells.Count; i++) 
+            {
+                if (Cells[i].IsSelected == false)
+                    return false;
+            }
+
+            return true;
+        }
+
+        private enGameStatus _ChekGameStatus()
+        {
+            if (_IsSameImageInPictureBoxesVertically())
+                return enGameStatus.Win;
+
+            if (_IsSameImageInPictureBoxesHorizontally())
+                return enGameStatus.Win;
+
+            if(_IsSameImageInPictureBoxesDiagonally())
+                return enGameStatus.Win;
+
+            if (!_AreAllCellsSelected())
+                return enGameStatus.InProgress;
+
+            return enGameStatus.Draw;
+
         }
         private void btnRestartGame_Click(object sender, EventArgs e)
         {
