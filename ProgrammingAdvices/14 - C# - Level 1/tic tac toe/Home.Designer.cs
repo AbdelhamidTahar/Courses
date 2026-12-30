@@ -166,7 +166,7 @@
             // 
             this.lblTurn.AutoSize = true;
             this.lblTurn.Font = new System.Drawing.Font("Modern No. 20", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTurn.ForeColor = System.Drawing.Color.Yellow;
+            this.lblTurn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
             this.lblTurn.Location = new System.Drawing.Point(104, 95);
             this.lblTurn.Name = "lblTurn";
             this.lblTurn.Size = new System.Drawing.Size(125, 50);
@@ -177,7 +177,7 @@
             // 
             this.lblPlayerRoundName.AutoSize = true;
             this.lblPlayerRoundName.Font = new System.Drawing.Font("Modern No. 20", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPlayerRoundName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.lblPlayerRoundName.ForeColor = System.Drawing.Color.Teal;
             this.lblPlayerRoundName.Location = new System.Drawing.Point(71, 154);
             this.lblPlayerRoundName.Name = "lblPlayerRoundName";
             this.lblPlayerRoundName.Size = new System.Drawing.Size(345, 50);
@@ -188,7 +188,7 @@
             // 
             this.lblWinner.AutoSize = true;
             this.lblWinner.Font = new System.Drawing.Font("Modern No. 20", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblWinner.ForeColor = System.Drawing.Color.Yellow;
+            this.lblWinner.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
             this.lblWinner.Location = new System.Drawing.Point(104, 239);
             this.lblWinner.Name = "lblWinner";
             this.lblWinner.Size = new System.Drawing.Size(179, 50);
@@ -201,7 +201,7 @@
             // 
             this.lblWinnerName.AutoSize = true;
             this.lblWinnerName.Font = new System.Drawing.Font("Modern No. 20", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblWinnerName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.lblWinnerName.ForeColor = System.Drawing.Color.Teal;
             this.lblWinnerName.Location = new System.Drawing.Point(71, 298);
             this.lblWinnerName.Name = "lblWinnerName";
             this.lblWinnerName.Size = new System.Drawing.Size(306, 50);

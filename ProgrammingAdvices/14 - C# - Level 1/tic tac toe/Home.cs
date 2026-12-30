@@ -251,11 +251,13 @@ namespace tic_tac_toe
                 {
                     _UpdateTurnPlayers(Player1, Player2);
                     _UpdatePlayerRoundName();
+                    _UpdatelblWinnerName(GameStatus);
                     return;
                 }
 
                 if (GameStatus == enGameStatus.Win)
                 {
+                    _UpdatelblWinnerName(GameStatus);
                     _ChangeCursorToNo();
                     _SelecteCellsWin();
                   
@@ -268,6 +270,7 @@ namespace tic_tac_toe
 
                 if (GameStatus == enGameStatus.Draw)
                 {
+                    _UpdatelblWinnerName(GameStatus);
                     _ChangeCursorToNo();
                     _DisabledAllPictureBoxs();
                     _ShowMessage("Game Over", "Game Over", MessageBoxIcon.Information);
@@ -378,6 +381,8 @@ namespace tic_tac_toe
             _RestarCells();
             _RestartPlayers();
             _RestartPlayerRoundName();
+
+            _RestartlblWinnerName();
 
             _EnabledAllPictureBoxs();
 
@@ -542,6 +547,10 @@ namespace tic_tac_toe
 
             return enGameStatus.Draw;
 
+        }
+        private void _RestartlblWinnerName()
+        {
+            lblWinnerName.Text = "Winner Name";
         }
         private void btnRestartGame_Click(object sender, EventArgs e)
         {
